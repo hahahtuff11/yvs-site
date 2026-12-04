@@ -104,7 +104,6 @@ h1.name{font-weight:800;font-size:clamp(64px,9vw,104px);letter-spacing:-.045em;l
   .who .h{font-size:16px}
   .meta{gap:12px;font-size:14px}.meta .sep{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.up,.rt{opacity:1;transform:none;filter:none}}
 
 svg.hat{position:absolute;pointer-events:none;stroke:none;overflow:visible;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
 .hw{position:relative;display:inline-block}
@@ -188,7 +187,7 @@ svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;colo
 </main>
 
 <script>
-const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $=s=>document.querySelector(s),reduce=false,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 const gate=$('#gate');
 function enter(){if(document.body.classList.contains('in'))return;gate.classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('in')}
