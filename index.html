@@ -94,7 +94,7 @@ h1.name{font-weight:800;font-size:clamp(64px,9vw,104px);letter-spacing:-.045em;l
 .row b{font-weight:600;font-size:16px;letter-spacing:-.01em}
 
 @media(max-width:980px){
-  .page{grid-template-columns:1fr;gap:44px;padding:56px 22px 60px;align-items:start}
+  .page{grid-template-columns:1fr;gap:44px;padding:116px 22px 60px;align-items:start}
   .left{padding-left:0}
   .rt{transform:translateY(30px)}
 }
@@ -107,8 +107,9 @@ h1.name{font-weight:800;font-size:clamp(64px,9vw,104px);letter-spacing:-.045em;l
 
 svg.hat{position:absolute;pointer-events:none;stroke:none;overflow:visible;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
 .hw{position:relative;display:inline-block}
-.hw .hat{width:.62em;height:.465em;right:-.25em;top:-.14em;transform:rotate(14deg);transform-origin:30% 90%;animation:wob 4s ease-in-out infinite}
-@keyframes wob{0%,100%{transform:rotate(14deg)}50%{transform:rotate(19deg)}}
+.hw .hat{width:.62em;height:.465em;left:0;top:0;opacity:0;transform:rotate(9deg);transform-origin:50% 93%;animation:wob 4s ease-in-out infinite;transition:opacity .4s}.hw .hat.ok{opacity:1}.hw .hat rect{stroke:#0b0f18;stroke-width:3.5}
+.hb{display:inline-block;width:0;height:0;vertical-align:baseline}
+@keyframes wob{0%,100%{transform:rotate(8deg)}50%{transform:rotate(10deg)}}
 .lights{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;z-index:5;pointer-events:none;overflow:hidden;border-top:2px solid #2a3347}
 .lights i{width:11px;height:16px;margin-top:5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 14px 3px var(--c);position:relative;animation:tw 1.8s ease-in-out infinite}
 .lights i::before{content:"";position:absolute;left:3px;top:-6px;width:5px;height:6px;background:#3a455e}
@@ -122,6 +123,93 @@ svg.hat{position:absolute;pointer-events:none;stroke:none;overflow:visible;filte
 svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;color:var(--ice)}
 .left .tag{align-self:flex-start;display:inline-flex}.left .tag::after{content:"";width:22px;height:1px;background:var(--mute)}
 .left .tag{display:flex;width:max-content}
+/* ---------- top tabs ---------- */
+.nav{position:fixed;top:46px;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:8;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;
+  background:rgba(14,18,28,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 14px 40px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
+.nav .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--ice);box-shadow:0 0 24px -4px rgba(170,200,255,.7);transition:transform .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1)}
+.tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.01em;color:var(--mute);transition:color .3s}
+.tab svg{width:16px;height:16px}
+.tab:hover{color:#fff}
+.tab.on,.tab.on:hover{color:#0a0e17}
+.snd{position:relative;z-index:1;width:34px;height:34px;margin-left:2px;border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:color .25s,background .25s}
+.snd:hover{color:#fff;background:rgba(255,255,255,.1)}
+.snd svg{width:17px;height:17px}
+.snd .x{display:none}.snd.off .w{display:none}.snd.off .x{display:block}
+.nav button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+
+/* home slides up and away, staff slides up in */
+.page{transition:transform .85s cubic-bezier(.7,0,.2,1),opacity .6s ease,filter .6s ease,visibility 0s 0s}
+body.sf-open{overflow:hidden}
+body.sf-open .page{transform:translateY(-90px) scale(.97);opacity:0;filter:blur(8px);visibility:hidden;pointer-events:none;transition:transform .85s cubic-bezier(.7,0,.2,1),opacity .5s ease,filter .5s ease,visibility 0s .85s}
+
+#staff{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);
+  background:linear-gradient(180deg,rgba(5,7,12,.55),rgba(5,7,12,.82));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s .85s}
+body.sf-open #staff{visibility:visible;transform:none;transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+.sf-wrap{max-width:1160px;margin:0 auto;padding:128px 32px 80px}
+.sf-head{margin-bottom:44px}
+.sf-head h2{font-weight:800;font-size:clamp(44px,7vw,76px);letter-spacing:-.045em;line-height:1.05;color:#f4f7ff;text-shadow:0 6px 50px rgba(150,180,240,.28)}
+.sf-head p{margin-top:10px;font-size:18px;font-weight:500;color:var(--mute)}
+.sf-grp{margin-bottom:46px}
+.sf-title{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.sf-title::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 2px var(--c)}
+.sf-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sf-title em{font-style:normal;color:var(--mute);letter-spacing:.04em;font-weight:600}
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+
+/* discord-style profile card */
+.pc{position:relative;overflow:hidden;border-radius:18px;background:rgba(12,16,25,.78);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 20px 50px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);
+  opacity:0;transform:translateY(46px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+body.sf-open .pc{opacity:1;transform:none;transition-delay:calc(var(--d,0)*70ms + 380ms),calc(var(--d,0)*70ms + 380ms),0s,0s}
+body.sf-open .pc:hover{transform:translateY(-6px);transition-delay:0s;border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 28px 60px -20px rgba(0,0,0,.85),0 0 40px -14px var(--c)}
+.pc-bn{height:104px;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 30%,#0b0f18));background-size:cover;background-position:center;opacity:.9;position:relative}
+.pc-bn.has{opacity:1}.pc-bn.has::after{display:none}
+.pc-bn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0,rgba(255,255,255,.35),transparent 55%)}
+.pc-av{position:absolute;left:16px;top:66px;width:76px;height:76px;border-radius:50%;border:6px solid #0c1019;background:var(--pfp) center/cover;display:grid;place-items:center;font-weight:800;font-size:30px;color:#0a0e17}
+.pc-av span{pointer-events:none}
+.pc-av.ini{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,#5a6a8c))}
+.pc-st{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#0c1019;display:grid;place-items:center}
+.pc-st::after{content:"";width:12px;height:12px;border-radius:50%;background:#3ba55d}
+.pc-st.idle::after{background:#faa81a}.pc-st.dnd::after{background:#ed4245}.pc-st.offline::after{background:#747f8d}
+.pc-bd{padding:48px 16px 16px;overflow-wrap:anywhere}
+.pc-dn{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.2;color:#f4f7ff}
+.pc-un{display:block;margin-top:1px;font-size:14px;font-weight:500;color:var(--mute)}
+.pc-box{margin-top:14px;padding:12px 12px 13px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.05)}
+.pc-box h4{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c3cde0;margin-bottom:6px}
+.pc-box p{font-size:14px;font-weight:500;color:#dfe6f3;line-height:1.4}
+.pc-rl{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#e6ecf8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.pc-rl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pc-rls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.sf-head,.sf-title{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+body.sf-open .sf-head,body.sf-open .sf-title{opacity:1;transform:none;transition-delay:.3s}
+@media(max-width:980px){.sf-wrap{padding:118px 20px 60px}}
+@media(max-width:480px){.nav{top:44px}.tab{padding:9px 16px}}
+.sf-grp.own .sf-title{color:#e6ecf8;text-shadow:none}
+.sf-grp.own .sf-title::before{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.sf-grp.own .pc-rl{background:#000;color:#fff;border-color:rgba(255,255,255,.16)}
+.sf-grp.own .pc-rl::before{display:none}
+.sf-grp.own .pc-rl{padding-left:10px}
+.pc-bn{overflow:hidden}
+.pc-bn img,.pc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-av img{border-radius:50%}
+.pc-av.ini span{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.sf-grp.own .pc-av.ini{background:#05070b;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.pc-bn:has(img){opacity:1}.pc-bn:has(img)::after{display:none}
+/* staff card hover */
+body.sf-open .pc:hover{transform:perspective(900px) translateY(-8px) scale(1.02) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,border-color .25s,box-shadow .25s;transition-delay:0s;z-index:2}
+.pc::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.13),transparent 65%)}
+.pc:hover::after{opacity:1}
+.pc-bn img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .pc-bn img{transform:scale(1.1)}
+.pc-av{z-index:1;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.sf-grp .pc:hover .pc-av{transform:scale(1.12) rotate(-4deg);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,#fff),0 8px 26px -4px var(--c)}
+.pc-dn,.pc-un{transition:transform .3s ease}
+.pc:hover .pc-dn,.pc:hover .pc-un{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.pc *,.pc{transition:none!important}}
+.pc-av .pc-st{z-index:2;right:-4px;bottom:-4px}
+.sf-desc{margin:-6px 0 18px;font-size:14px;font-weight:500;color:var(--mute);opacity:0;transition:opacity .7s}
+body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
 </style>
 </head>
 <body class="locked">
@@ -134,16 +222,26 @@ svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;colo
 <div id="gate" role="button" tabindex="0" aria-label="Enter">
   <div>
     <div class="av"></div>
-    <h2>Merry Christmas<br>from <span class="hw">/yvs<svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><path d="M14 68C20 34 44 8 70 10c22 2 34 18 40 42-10-10-18-14-24-12 6 8 10 18 12 28z" fill="#9bb4e6"/><path d="M70 10c22 2 34 18 40 42-10-10-18-14-24-12-2-12-8-22-16-30z" fill="#6f87b8"/><rect x="6" y="62" width="100" height="22" rx="11" fill="#f4f7ff"/><circle cx="109" cy="55" r="11" fill="#f4f7ff"/></svg></span></h2>
+    <h2>Merry Christmas<br>from <span class="hw">/yv<span class="sl">s</span><i class="hb"></i><svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><path d="M14 68C20 34 44 8 70 10c22 2 34 18 40 42-10-10-18-14-24-12 6 8 10 18 12 28z" fill="#9bb4e6"/><path d="M70 10c22 2 34 18 40 42-10-10-18-14-24-12-2-12-8-22-16-30z" fill="#6f87b8"/><rect x="6" y="62" width="100" height="22" rx="11" fill="#f4f7ff"/><circle cx="109" cy="55" r="11" fill="#f4f7ff"/></svg></span></h2>
     <span class="en">Enter</span>
   </div>
 </div>
 
-<main class="page">
+<nav class="nav up" style="--i:0" id="nav" aria-label="Sections">
+  <i class="ind" id="ind"></i>
+  <button class="tab on" type="button" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+  <button class="tab" type="button" data-view="staff" aria-selected="false">Staff</button>
+  <button class="snd" id="snd" type="button" aria-label="Toggle sound" title="Sound">
+    <svg class="w" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    <svg class="x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>
+  </button>
+</nav>
+
+<main class="page" id="home">
   
   <section class="left">
     <p class="tag up" style="--i:0">Happy Holidays</p>
-    <h1 class="name up" style="--i:1"><span class="hw">/yvs<svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><path d="M14 68C20 34 44 8 70 10c22 2 34 18 40 42-10-10-18-14-24-12 6 8 10 18 12 28z" fill="#9bb4e6"/><path d="M70 10c22 2 34 18 40 42-10-10-18-14-24-12-2-12-8-22-16-30z" fill="#6f87b8"/><rect x="6" y="62" width="100" height="22" rx="11" fill="#f4f7ff"/><circle cx="109" cy="55" r="11" fill="#f4f7ff"/></svg></span></h1>
+    <h1 class="name up" style="--i:1"><span class="hw">/yv<span class="sl">s</span><i class="hb"></i><svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><path d="M14 68C20 34 44 8 70 10c22 2 34 18 40 42-10-10-18-14-24-12 6 8 10 18 12 28z" fill="#9bb4e6"/><path d="M70 10c22 2 34 18 40 42-10-10-18-14-24-12-2-12-8-22-16-30z" fill="#6f87b8"/><rect x="6" y="62" width="100" height="22" rx="11" fill="#f4f7ff"/><circle cx="109" cy="55" r="11" fill="#f4f7ff"/></svg></span></h1>
     <div class="who up" style="--i:2">
       <span class="mini"></span>
       <span class="h">discord.gg/yvs</span>
@@ -186,6 +284,14 @@ svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;colo
   </aside>
 </main>
 
+
+<section id="staff" aria-hidden="true" aria-label="Staff team">
+  <div class="sf-wrap">
+    <header class="sf-head"><h2>Staff</h2><p>The people who keep /yvs running.</p></header>
+    <div id="team"></div>
+  </div>
+</section>
+
 <script>
 const $=s=>document.querySelector(s),reduce=false,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
@@ -225,6 +331,173 @@ if(FALLBACK_BOOSTS!==null)showBoosts(FALLBACK_BOOSTS);
   if(m)$('#membersL').textContent=f(m);
   const bst=d.guild&&d.guild.premium_subscription_count;
   if(typeof bst==='number')showBoosts(bst)}catch(_){}})();
+
+/* =============== STAFF DATA — edit this =============== */
+/* role groups are shown in this order. For each member:
+   name = display name, user = discord username, bio = "About me" text,
+   status = online | idle | dnd | offline,
+   avatar = (optional) image URL / data-URI. Leave it out to show an initial. */
+const TEAM=[
+  {role:"Owners",tag:"Owner",color:"#000000",members:[
+    {"name": "father", "user": "visiqon", "avatar": "https://cdn.discordapp.com/avatars/1323749737047789661/8735f84e49ea3d4ad41ac1c22c85b1a7.png?size=256", "banner": "", "accent": "#000000", "bio": ""},
+    {"name": "cxrse", "user": "au6d", "avatar": "https://cdn.discordapp.com/avatars/1510666386563661894/bc42e31c80078e9056bdbeeef690f6ab.png?size=256", "banner": "https://cdn.discordapp.com/banners/1510666386563661894/36be5992f86ea335d2b914d278324c04.png?size=600", "accent": "", "bio": ""}
+  ]},
+  {role:"Managers",tag:"Manager",color:"#9bb4e6",members:[
+    {"name": "! Legacyofhorror", "user": "legacyofhorrorr", "avatar": "https://cdn.discordapp.com/avatars/879014226952327239/13e2e15678b7daade9149526ec1e1e73.png?size=256", "banner": "", "accent": "#3e42e6", "bio": ""},
+    {"name": "CureW", "user": "dislovin", "avatar": "https://cdn.discordapp.com/avatars/1233981253473013814/374fc4865eba50aa668655c864cbf433.png?size=256", "banner": "https://cdn.discordapp.com/banners/1233981253473013814/8e287cf3439bd54c49bef55b776e73e7.png?size=600", "accent": "", "bio": ""},
+    {"name": "ja", "user": "afjfsjhna", "avatar": "https://cdn.discordapp.com/avatars/1513621723902382120/e9c102fd3a7e2144571b817b99536a05.png?size=256", "banner": "", "accent": "", "bio": ""}
+  ]},
+  {role:"Staff Managers",tag:"Staff Manager",color:"#a78bfa",members:[
+    {"name": "havelion", "user": "havelion", "avatar": "https://cdn.discordapp.com/avatars/1431498742691004598/58ed047bef6b08b3aa8b31a98efd6b95.png?size=256", "banner": "", "accent": "#ffffff", "bio": ""}
+  ]},
+  {role:"Staff",tag:"Staff",color:"#7dd3b0",members:[
+    {"name": "! Flame", "user": ".flame__", "avatar": "https://cdn.discordapp.com/avatars/1460035033393008650/a9d14886798731c15c491524d16d6f8a.png?size=256", "banner": "https://cdn.discordapp.com/banners/1460035033393008650/a8cf1b3cc6541c1e6e3ab9b5568a1282.png?size=600", "accent": "", "bio": ""},
+    {"name": "bwin", "user": "zevj", "avatar": "https://cdn.discordapp.com/avatars/938111983276924998/fd1eaf718fedede872d4515d1167e805.png?size=256", "banner": "https://cdn.discordapp.com/banners/938111983276924998/fc331a55204336ced60765abc07bb7db.png?size=600", "accent": "#080005", "bio": ""},
+    {"name": "Ljor", "user": "lora14", "avatar": "https://cdn.discordapp.com/avatars/1237775604665811027/155d6e427a0bb227a87cb3e57cbd244c.png?size=256", "banner": "", "accent": "#10111e", "bio": ""},
+    {"name": "K", "user": "7zss", "avatar": "https://cdn.discordapp.com/avatars/670699674755268618/1fe62506fd31cf6a8e28b02471a9b17f.png?size=256", "banner": "", "accent": "#000000", "bio": ""},
+    {"name": "Sin", "user": "0zgb", "avatar": "https://cdn.discordapp.com/avatars/1024760005825662997/01a766c8d5b61a2720a4fec61e6cae2d.png?size=256", "banner": "", "accent": "#000000", "bio": ""},
+    {"name": "𝑭lori || hav and flame glazer", "user": "hfloriv", "avatar": "https://cdn.discordapp.com/avatars/1312830004404551876/6538e48ba7693114b9aa3db9afbec2c2.png?size=256", "banner": "https://cdn.discordapp.com/banners/1312830004404551876/0f5a481006e0fdb77597274e5ce5a7dd.png?size=600", "accent": "#ffffff", "bio": ""},
+    {"name": "Possibly Dex", "user": "01110101101", "avatar": "https://cdn.discordapp.com/avatars/1521011458433875988/4249aced7ae379b82912b06e2917e4a6.png?size=256", "banner": "https://cdn.discordapp.com/banners/1521011458433875988/d5604c76d06eaf0d58f8d946f19bf42f.png?size=600", "accent": "#000000", "bio": ""},
+    {"name": "Top Boss alex", "user": "r4qc", "avatar": "https://cdn.discordapp.com/avatars/1247758032352579628/d305543d9132f4f94211bce243e42183.png?size=256", "banner": "https://cdn.discordapp.com/banners/1247758032352579628/a66473b93a89e418d756c1fef463e19a.png?size=600", "accent": "", "bio": ""}
+  ]}
+];
+
+/* Paste your Cloudflare Worker address here (see worker.js) to fill this from Discord automatically.
+   Leave it empty to keep using the TEAM list above. */
+const STAFF_API='https://yvs-staff.astrokhs71.workers.dev';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* pictures load through your image worker first, straight from Discord as a backup */
+const IMG_PROXY='https://yvs-img.astrokhs71.workers.dev';
+const pic=u=>{const d='https://cdn.discordapp.com/',p=u.startsWith(d);return `<img alt="" src="${esc(p?IMG_PROXY+'/'+u.slice(d.length):u)}" data-alt="${p?esc(u):''}" onerror="picFail(this)">`};
+function picFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else i.remove()}
+/* the line under each role heading — edit the text here */
+const DESC={'Owners':'Owners of /yvs.','Managers':'Managers of /yvs, keeping the server running smoothly.','Staff Managers':'Staff Managers of /yvs, leading and supporting the staff team.','Staff':'Staff of /yvs, here to help in chat and voice.'};
+function renderTeam(groups){
+  let n=0;
+  $('#team').innerHTML=groups.map(g=>`<div class="sf-grp${g.role==='Owners'?' own':''}" style="--c:${g.role==='Owners'?'#000000':esc(g.color||'#9bb4e6')}">
+    <div class="sf-title">${esc(g.role)} <em>— ${g.members.length}</em></div>
+    ${DESC[g.role]?`<p class="sf-desc">${esc(DESC[g.role])}</p>`:''}
+    <div class="sf-grid">${g.members.map(m=>{
+      const av=`<div class="pc-av ini"><span>${esc((String(m.name||'').match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase())}</span>${m.avatar?pic(m.avatar):''}`;
+      const dot=m.status?`<i class="pc-st ${esc(m.status)}"></i>`:'';
+      const bio=m.bio?`<div class="pc-box"><h4>About me</h4><p>${esc(m.bio)}</p></div>`:'';
+      return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
+        <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.banner?pic(m.banner):''}</div>
+        ${av}${dot}</div>
+        <div class="pc-bd">
+          <b class="pc-dn">${esc(m.name)}</b><span class="pc-un">${esc(m.user)}</span>
+          <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span></div>
+          ${bio}
+        </div></article>`}).join('')}</div></div>`).join('');
+}
+renderTeam(TEAM);
+
+/* live online / idle / dnd dots: re-read them from the staff worker every 30 seconds */
+const LABEL={online:'Online',idle:'Idle',dnd:'Do not disturb',offline:'Offline'};
+async function loadStatus(){try{
+  const d=await(await fetch(STAFF_API,{cache:'no-store'})).json();
+  for(const m of d.groups.flatMap(g=>g.members)){
+    const av=document.querySelector(`.pc[data-id="${CSS.escape(String(m.id))}"] .pc-av`);if(!av)continue;
+    let i=av.querySelector('.pc-st');
+    if(!LABEL[m.status]){if(i)i.remove();continue}
+    if(!i){i=document.createElement('i');av.appendChild(i)}
+    i.className='pc-st '+m.status;i.title=LABEL[m.status]}
+}catch(_){}}
+setTimeout(loadStatus,4000);setInterval(()=>{if(!document.hidden)loadStatus()},30000);
+if(fine){const T=$('#team');
+  T.addEventListener('pointermove',e=>{const c=e.target.closest('.pc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--rx',(.5-y)*7+'deg');c.style.setProperty('--ry',(x-.5)*7+'deg')});
+}
+if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.groups&&d.groups.length)renderTeam(d.groups)}).catch(()=>{});
+
+/* =============== sound (synthesised, no files) =============== */
+const SFX=(()=>{
+  let ac=null,master=null,last=0,on=true;
+  try{on=localStorage.getItem('yvs-sound')!=='off'}catch(_){}
+  function init(){
+    if(ac){if(ac.state==='suspended')ac.resume();return}
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ac=new C();master=ac.createGain();master.gain.value=.9;
+    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;
+    master.connect(lp).connect(ac.destination);
+  }
+  function tone(f,t,dur,vol,type){
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(master);o.start(t);o.stop(t+dur+.03);
+  }
+  const play=fn=>{if(!on||!ac||ac.state!=='running')return;fn(ac.currentTime+.005)};
+  return{
+    init,
+    get on(){return on},
+    set(v){on=v;try{localStorage.setItem('yvs-sound',v?'on':'off')}catch(_){}},
+    hover(){const now=performance.now();if(now-last<45)return;last=now;
+      play(t=>{tone(1480,t,.09,.045);tone(2220,t,.06,.012)})},
+    click(){play(t=>{tone(740,t,.12,.06);tone(1110,t+.035,.14,.04)})},
+    up(){play(t=>{tone(520,t,.16,.05);tone(780,t+.06,.16,.05);tone(1170,t+.12,.26,.045)})},
+    down(){play(t=>{tone(1170,t,.14,.045);tone(780,t+.06,.16,.045);tone(520,t+.12,.24,.04)})}
+  };
+})();
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>SFX.init(),{passive:true}));
+
+const HOVERABLE='.go,.copy,.row,.badge,.tab,.snd,.pc,#gate';
+if(fine)document.addEventListener('pointerover',e=>{
+  const t=e.target.closest&&e.target.closest(HOVERABLE);
+  if(t&&!t.contains(e.relatedTarget))SFX.hover();
+});
+document.addEventListener('click',e=>{if(e.target.closest('.go,.copy,#gate'))SFX.click()});
+
+/* =============== tabs =============== */
+(()=>{
+  const tabs=[...document.querySelectorAll('.tab')],ind=$('#ind'),staff=$('#staff'),home=$('#home'),snd=$('#snd');
+  function place(){const a=document.querySelector('.tab.on');if(!a)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)'}
+  function show(v,quiet){
+    const open=v==='staff';
+    if(document.body.classList.contains('sf-open')===open)return;
+    document.body.classList.toggle('sf-open',open);
+    tabs.forEach(t=>{const on=t.dataset.view===v;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+    staff.setAttribute('aria-hidden',!open);
+    if(open){staff.scrollTop=0;home.setAttribute('inert','')}else home.removeAttribute('inert');
+    place();
+    if(!quiet)open?SFX.up():SFX.down();
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')show('home')});
+  addEventListener('resize',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  place();setTimeout(place,300);
+  const sync=()=>snd.classList.toggle('off',!SFX.on);sync();
+  snd.addEventListener('click',()=>{SFX.set(!SFX.on);sync();SFX.click()});
+})();
+
+/* =============== santa hats sit right on top of the "s" =============== */
+(()=>{
+  const cv=document.createElement('canvas').getContext('2d');
+  function place(){
+    document.querySelectorAll('.hw').forEach(hw=>{
+      const sl=hw.querySelector('.sl'),mk=hw.querySelector('.hb'),hat=hw.querySelector('.hat');
+      if(!sl||!mk||!hat)return;
+      const hr=hw.getBoundingClientRect();if(!hr.width)return;
+      const cs=getComputedStyle(sl),fs=parseFloat(cs.fontSize);
+      cv.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+      const asc=cv.measureText('s').actualBoundingBoxAscent||fs*.52;   /* how tall the "s" is */
+      const sr=sl.getBoundingClientRect(),base=mk.getBoundingClientRect().bottom; /* baseline */
+      const hatW=fs*.62,hatH=fs*.465;
+      const cx=sr.left+sr.width/2-hr.left+fs*.035;                     /* middle of the "s" */
+      const brim=base-asc+fs*.07-hr.top;                                /* top of the "s", brim sinks in a touch */
+      hat.style.left=(cx-hatW/2)+'px';
+      hat.style.top=(brim-hatH*.93)+'px';
+      hat.classList.add('ok');
+    });
+  }
+  place();
+  addEventListener('resize',place);
+  addEventListener('load',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  addEventListener('pointerdown',()=>setTimeout(place,60));
+})();
 </script>
 </body>
 </html>
