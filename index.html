@@ -502,6 +502,9 @@ const CDN='https://cdn.discordapp.com/badge-icons/';
 /* hand-set badges first, then anything extra the worker reports. Nitro stays as set by hand. */
 const withLive=(list,m,bs)=>{const have=new Set(list.map(b=>b.n));return list.concat(badgeList({...m,banner:'',avatar:''},{...bs,banner:''}).filter(b=>!have.has(b.n)&&b.n!=='Nitro'))};
 /* anyone shown as boosting gets the Nitro badge too */
+/* people who always get the Nitro badge (paste their Discord ID) */
+const NITRO_ON=['1532977748757184583'];
+const forceNitro=(m,l)=>NITRO_ON.includes(String(m.id))&&!l.some(b=>b.n==='Nitro')?[BADGES.nitro,...l]:l;
 const boostNitro=l=>l.some(b=>b.n==='Server Booster')&&!l.some(b=>b.n==='Nitro')?[BADGES.nitro,...l]:l;
 /* the worker's live tag and official icon win. null means they took the tag off; the hand-set one is only the backup */
 const tagEl=(u,live)=>{if(live===null)return'';const h=HAND[u]&&TAGS[HAND[u][1]];const t=live&&live.text?[live.text,live.badge||(h&&h[0]===live.text?h[1]:'')]:h;
@@ -529,7 +532,7 @@ function renderTeam(groups){
       const dot=STI[st]?`<i class="pc-st ${st}" title="${LABEL[st]}" role="img" aria-label="${LABEL[st]}">${stSvg(st)}</i>`:'';
       const pid=String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
       const priv=!!(m.private||bs.private||PRIVATE.includes(pid)||PRIVATE.includes(String(m.user||'')));
-      const bl=priv?[]:boostNitro(HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs));
+      const bl=priv?[]:forceNitro(m,boostNitro(HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs)));
       const bioT=m.bio||bs.bio;
       const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
       return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
