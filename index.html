@@ -210,6 +210,18 @@ body.sf-open .pc:hover{transform:perspective(900px) translateY(-8px) scale(1.02)
 .pc-av .pc-st{z-index:2;right:-4px;bottom:-4px}
 .sf-desc{margin:-6px 0 18px;font-size:14px;font-weight:500;color:var(--mute);opacity:0;transition:opacity .7s}
 body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
+/* status shapes: dot, crescent, minus, ring */
+.pc-av .pc-st{width:26px;height:26px;right:-6px;bottom:-6px;background:#0c1019}
+.pc-av .pc-st::after{width:16px;height:16px;box-sizing:border-box;grid-area:1/1}
+.pc-av .pc-st::before{content:"";grid-area:1/1;z-index:1;display:none;background:#0c1019}
+.pc-av .pc-st.online::after{background:#23a55a}
+.pc-av .pc-st.idle::after{background:#f0b232}
+.pc-av .pc-st.idle::before{display:block;width:11px;height:11px;border-radius:50%;transform:translate(-4px,-4px)}
+.pc-av .pc-st.dnd::after{background:#f23f43}
+.pc-av .pc-st.dnd::before{display:block;width:10px;height:4px;border-radius:2px}
+.pc-av .pc-st.offline::after{background:transparent;border:4px solid #80848e}
+.pc-bgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pc-bg{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;color:#cdd7ea;background:rgba(168,184,214,.1);border:1px solid rgba(205,215,234,.16)}
 </style>
 </head>
 <body class="locked">
@@ -231,10 +243,6 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
   <i class="ind" id="ind"></i>
   <button class="tab on" type="button" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
   <button class="tab" type="button" data-view="staff" aria-selected="false">Staff</button>
-  <button class="snd" id="snd" type="button" aria-label="Toggle sound" title="Sound">
-    <svg class="w" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-    <svg class="x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>
-  </button>
 </nav>
 
 <main class="page" id="home">
@@ -245,15 +253,6 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
     <div class="who up" style="--i:2">
       <span class="mini"></span>
       <span class="h">discord.gg/yvs</span>
-      <div class="badges">
-        <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <span class="badge"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></span>
-        <span class="badge"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
-        <span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M12 8v13M5 13v8h14v-8M12 8c-2-4-6-3-5 0 .6 1.6 3 1 5 0zM12 8c2-4 6-3 5 0-.6 1.6-3 1-5 0z"/></svg></span>
-        <span class="badge"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></span>
-        <span class="badge"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
-      </div>
     </div>
     <p class="bio up" style="--i:3">A private friend group for conversation and voice chat.</p>
     <div class="meta up" style="--i:4">
@@ -268,7 +267,7 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
   <aside class="right">
     <div class="glass join rt" style="--i:2">
       <div class="jt"><div class="art"></div><div><b>Join /yvs <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-2.5l4 5H16l4 5H4l4-5H5.5l4-5H7zM12 19v3"/></svg></b><small>discord.gg/yvs</small></div></div>
-      <a class="go" href="https://discord.gg/yvs" target="_blank" rel="noopener">Join Server <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a class="go" href="https://discord.gg/yvs" target="_blank" rel="noopener">Apply <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
       <button class="copy" id="copy" type="button">Copy invite link</button>
     </div>
 
@@ -388,6 +387,7 @@ function renderTeam(groups){
         <div class="pc-bd">
           <b class="pc-dn">${esc(m.name)}</b><span class="pc-un">${esc(m.user)}</span>
           <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span></div>
+          ${m.badges&&m.badges.length?`<div class="pc-bgs">${m.badges.map(b=>`<span class="pc-bg">${esc(b)}</span>`).join('')}</div>`:''}
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
 }
@@ -411,49 +411,11 @@ if(fine){const T=$('#team');
 }
 if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.groups&&d.groups.length)renderTeam(d.groups)}).catch(()=>{});
 
-/* =============== sound (synthesised, no files) =============== */
-const SFX=(()=>{
-  let ac=null,master=null,last=0,on=true;
-  try{on=localStorage.getItem('yvs-sound')!=='off'}catch(_){}
-  function init(){
-    if(ac){if(ac.state==='suspended')ac.resume();return}
-    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    ac=new C();master=ac.createGain();master.gain.value=.9;
-    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;
-    master.connect(lp).connect(ac.destination);
-  }
-  function tone(f,t,dur,vol,type){
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type=type||'sine';o.frequency.setValueAtTime(f,t);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(g).connect(master);o.start(t);o.stop(t+dur+.03);
-  }
-  const play=fn=>{if(!on||!ac||ac.state!=='running')return;fn(ac.currentTime+.005)};
-  return{
-    init,
-    get on(){return on},
-    set(v){on=v;try{localStorage.setItem('yvs-sound',v?'on':'off')}catch(_){}},
-    hover(){const now=performance.now();if(now-last<45)return;last=now;
-      play(t=>{tone(1480,t,.09,.045);tone(2220,t,.06,.012)})},
-    click(){play(t=>{tone(740,t,.12,.06);tone(1110,t+.035,.14,.04)})},
-    up(){play(t=>{tone(520,t,.16,.05);tone(780,t+.06,.16,.05);tone(1170,t+.12,.26,.045)})},
-    down(){play(t=>{tone(1170,t,.14,.045);tone(780,t+.06,.16,.045);tone(520,t+.12,.24,.04)})}
-  };
-})();
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>SFX.init(),{passive:true}));
-
-const HOVERABLE='.go,.copy,.row,.badge,.tab,.snd,.pc,#gate';
-if(fine)document.addEventListener('pointerover',e=>{
-  const t=e.target.closest&&e.target.closest(HOVERABLE);
-  if(t&&!t.contains(e.relatedTarget))SFX.hover();
-});
-document.addEventListener('click',e=>{if(e.target.closest('.go,.copy,#gate'))SFX.click()});
-
 /* =============== tabs =============== */
 (()=>{
-  const tabs=[...document.querySelectorAll('.tab')],ind=$('#ind'),staff=$('#staff'),home=$('#home'),snd=$('#snd');
+  const tabs=[...document.querySelectorAll('.tab')],ind=$('#ind'),staff=$('#staff'),home=$('#home');
   function place(){const a=document.querySelector('.tab.on');if(!a)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)'}
-  function show(v,quiet){
+  function show(v){
     const open=v==='staff';
     if(document.body.classList.contains('sf-open')===open)return;
     document.body.classList.toggle('sf-open',open);
@@ -461,15 +423,12 @@ document.addEventListener('click',e=>{if(e.target.closest('.go,.copy,#gate'))SFX
     staff.setAttribute('aria-hidden',!open);
     if(open){staff.scrollTop=0;home.setAttribute('inert','')}else home.removeAttribute('inert');
     place();
-    if(!quiet)open?SFX.up():SFX.down();
   }
   tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
   addEventListener('keydown',e=>{if(e.key==='Escape')show('home')});
   addEventListener('resize',place);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
   place();setTimeout(place,300);
-  const sync=()=>snd.classList.toggle('off',!SFX.on);sync();
-  snd.addEventListener('click',()=>{SFX.set(!SFX.on);sync();SFX.click()});
 })();
 
 /* =============== santa hats sit right on top of the "s" =============== */
