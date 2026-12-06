@@ -230,12 +230,27 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
 .pc-bgs{gap:5px;align-items:center}
 .pc-bg.img{padding:0;border:0;background:none;border-radius:0;display:inline-flex}
 .pc-bg.img img{width:22px;height:22px;object-fit:contain;display:block;transition:transform .2s}
+.pc-bg.img svg{width:22px;height:22px;display:block;stroke:none;transition:transform .2s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.pc-bg.img:hover svg{transform:translateY(-2px) scale(1.14)}
+.pc-id{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:1px;transition:transform .3s ease}
+.pc:hover .pc-id{transform:translateX(4px)}
+.pc:hover .pc-id .pc-un{transform:none}
+.pc-id .pc-un{display:inline-block;margin-top:0}
+.pc-id .pc-bgs{margin-top:0;flex-wrap:nowrap;gap:4px}
+.pc-id .pc-bg.img svg,.pc-id .pc-bg.img img{width:20px;height:20px}
 .pc-bg.img:hover img{transform:translateY(-2px) scale(1.14)}
 .pc-box.pv p{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:600}
 .pc-box.pv svg{width:15px;height:15px;flex:none}
 </style>
 </head>
 <body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa6f6"/><stop offset="1" stop-color="#e24ff0"/></linearGradient>
+<linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f9cff"/><stop offset="1" stop-color="#4752c4"/></linearGradient>
+<linearGradient id="gbv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bba7ff"/><stop offset="1" stop-color="#7b5fe0"/></linearGradient>
+<linearGradient id="gbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa08b"/><stop offset="1" stop-color="#e5563f"/></linearGradient>
+<linearGradient id="gba" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76f2d9"/><stop offset="1" stop-color="#27b199"/></linearGradient>
+</defs></svg>
 
 <div class="photo" id="photo"></div>
 <div class="shade"></div>
@@ -408,6 +423,16 @@ const BADGES={
   booster:{n:'Server Booster',h:'51040c70d4f20a921ad6674ff86fc95c'},
   legacy:{n:'Originally known as',h:'6de6d34650760ba5551a79732e98ed60'},
   quest:{n:'Completed a Quest',h:'7d9ae358c8c5e118768335dbe68b4fb8'}};
+/* drawn in the page so they never depend on Discord's CDN */
+const HS=g=>`<circle cx="12" cy="12" r="10.5" fill="url(#${g})"/><path d="M12 5.8l5.8 4v8.2H6.2V9.8z" fill="#fff" fill-opacity=".92"/><path d="M10 18v-4.2h4V18" fill="none" stroke="url(#${g})" stroke-width="1.6"/>`;
+Object.assign(BADGES.booster,{svg:'<path d="M7 2.5h10l5.5 6.5L12 21.5 1.5 9z" fill="url(#gb)"/><path d="M1.5 9h21M9.5 2.5 7.5 9 12 21.5 16.5 9l-2-6.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linejoin="round"/>'});
+Object.assign(BADGES.nitro,{svg:'<circle cx="12" cy="12" r="10.5" fill="url(#gn)"/><path d="M7.8 16V8l8.4 8V8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'});
+Object.assign(BADGES.bravery,{svg:HS('gbv')});
+Object.assign(BADGES.brilliance,{svg:HS('gbl')});
+Object.assign(BADGES.balance,{svg:HS('gba')});
+/* Discord's API never tells a bot who has Nitro. Profile banners and animated avatars are Nitro-only, so those people get the badge.
+   Wrongly given it? put their ID or username in NITRO_OFF. Missing it? add 'Nitro' to their badges in TEAM. */
+const NITRO_OFF=[];
 /* Discord public_flags bits -> badge key */
 const FLAGS=[[1,'staff'],[2,'partner'],[4,'hs_events'],[8,'bug1'],[64,'bravery'],[128,'brilliance'],[256,'balance'],[512,'early'],[16384,'bug2'],[131072,'botdev'],[262144,'mod'],[4194304,'activedev']];
 const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -420,16 +445,19 @@ function badgeList(m,b){
   const fl=Number(m.public_flags??m.flags??b.public_flags??0)||0;
   FLAGS.forEach(([bit,k])=>{if(fl&bit)add(k)});
   if(m.boosting||m.premium_since||b.boosting)add('booster');
+  const mid=String(m.id||''),mu=String(m.user||'');
+  if(!NITRO_OFF.includes(mid)&&!NITRO_OFF.includes(mu)&&(m.banner||b.banner||/\/a_[^\/]*\.gif/.test(String(m.avatar||''))))add('nitro');
   [...(m.badges||[]),...(b.badges||[])].forEach(x=>{
     if(x&&typeof x==='object'){ /* Discord profile shape: {id,description,icon} */
       const k=ALIAS[norm(x.id||x.description||'')];
       if(k)add(k);else if(x.icon&&!seen.has(x.icon)){seen.add(x.icon);out.push({n:x.description||x.id||'Badge',h:x.icon})}
       return}
     const s=String(x||''),k=ALIAS[norm(s)];
-    if(k)add(k);else if(s&&!seen.has(s)){seen.add(s);out.push({n:s})}});
-  return out}
-const badgeEl=b=>b.h?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${IMG_PROXY}/badge-icons/${b.h}.png" data-alt="https://cdn.discordapp.com/badge-icons/${b.h}.png" data-n="${esc(b.n)}" onerror="badgeFail(this)"></span>`:`<span class="pc-bg">${esc(b.n)}</span>`;
-function badgeFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else{const p=i.parentNode;p.className='pc-bg';p.textContent=i.dataset.n}}
+    if(k)add(k);});
+  const KEYS=Object.keys(BADGES),ord=x=>{const i=KEYS.findIndex(k=>BADGES[k]===x);return i<0?99:i};
+  return out.sort((x,y)=>ord(x)-ord(y))}
+const badgeEl=b=>b.svg?`<span class="pc-bg img" title="${esc(b.n)}" role="img" aria-label="${esc(b.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg></span>`:b.h?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${IMG_PROXY}/badge-icons/${b.h}.png" data-alt="https://cdn.discordapp.com/badge-icons/${b.h}.png" data-n="${esc(b.n)}" onerror="badgeFail(this)"></span>`:`<span class="pc-bg">${esc(b.n)}</span>`;
+function badgeFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else i.parentNode.remove()}
 /* people with a private profile: paste their Discord ID (or username) here. Discord has no way to tell a bot who is private. */
 const PRIVATE=[
   // '1323749737047789661',
@@ -458,9 +486,8 @@ function renderTeam(groups){
         <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.banner?pic(m.banner):''}</div>
         ${av}${dot}</div>
         <div class="pc-bd">
-          <b class="pc-dn">${esc(m.name)}</b><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>
+          <b class="pc-dn">${esc(m.name)}</b><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
           <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span></div>
-          ${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
 }
