@@ -140,12 +140,20 @@ svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;colo
 /* home slides up and away, staff slides up in */
 .page{transition:transform .85s cubic-bezier(.7,0,.2,1),opacity .6s ease,filter .6s ease,visibility 0s 0s}
 body.sf-open{overflow:hidden}
+body.bo-open .page{opacity:0;visibility:hidden;pointer-events:none}
+.bo-nums{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.bo-box{padding:20px 26px;border-radius:16px;background:#0c1019;border:1px solid var(--line);min-width:180px}
+.bo-box b{display:block;font-size:44px;color:#ff7df5;line-height:1.1}
+.bo-box span,.bo-perks li{font-weight:600;color:#d6deed}
+.bo-h{margin:28px 0 4px;font-size:22px;color:#f4f7ff}
+.bo-perks{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bo-perks li{padding:16px 18px;border-radius:14px;background:#0c1019;border:1px solid var(--line)}
 body.sf-open .page{transform:translateY(-90px) scale(.97);opacity:0;filter:blur(8px);visibility:hidden;pointer-events:none;transition:transform .85s cubic-bezier(.7,0,.2,1),opacity .5s ease,filter .5s ease,visibility 0s .85s}
 
-#staff{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);
+#staff,#boost{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);
   background:linear-gradient(180deg,rgba(5,7,12,.55),rgba(5,7,12,.82));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s .85s}
-body.sf-open #staff{visibility:visible;transform:none;transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+body.sf-open #staff,body.bo-open #boost{visibility:visible;transform:none;transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
 .sf-wrap{max-width:1160px;margin:0 auto;padding:128px 32px 80px}
 .sf-head{margin-bottom:44px}
 .sf-head h2{font-weight:800;font-size:clamp(44px,7vw,76px);letter-spacing:-.045em;line-height:1.05;color:#f4f7ff;text-shadow:0 6px 50px rgba(150,180,240,.28)}
@@ -182,7 +190,7 @@ body.sf-open .pc:hover{transform:translateY(-6px);transition-delay:0s;border-col
 .pc-rl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .pc-rls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .sf-head,.sf-title{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-body.sf-open .sf-head,body.sf-open .sf-title{opacity:1;transform:none;transition-delay:.3s}
+body.sf-open .sf-head,body.sf-open .sf-title,body.bo-open .sf-head{opacity:1;transform:none;transition-delay:.3s}
 @media(max-width:980px){.sf-wrap{padding:118px 20px 60px}}
 @media(max-width:480px){.nav{top:44px}.tab{padding:9px 16px}}
 .sf-grp.own .sf-title{color:#e6ecf8;text-shadow:none}
@@ -273,6 +281,7 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
   <i class="ind" id="ind"></i>
   <button class="tab on" type="button" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
   <button class="tab" type="button" data-view="staff" aria-selected="false">Staff</button>
+  <button class="tab" type="button" data-view="boost" aria-selected="false">Perks</button>
 </nav>
 
 <main class="page" id="home">
@@ -313,6 +322,20 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
   </aside>
 </main>
 
+
+<section id="boost" aria-hidden="true" aria-label="Perks">
+  <div class="sf-wrap">
+    <header class="sf-head"><h2>Perks</h2><p>What you get for supporting /yvs.</p></header>
+    <div class="bo-nums">
+      <div class="bo-box"><b id="boPeople">–</b><span>Boosters</span></div>
+      <div class="bo-box"><b id="boCount">–</b><span>Server boosts</span></div>
+    </div>
+    <h3 class="bo-h">Booster perks</h3>
+    <ul class="bo-perks"><li>Custom role</li><li>Picture perms</li><li>Reaction perms</li><li>GIF perms</li></ul>
+    <h3 class="bo-h">Rep perks</h3>
+    <ul class="bo-perks"><li>Put <b>/yvs</b> in your status to get picture perms</li></ul>
+  </div>
+</section>
 
 <section id="staff" aria-hidden="true" aria-label="Staff team">
   <div class="sf-wrap">
@@ -469,8 +492,11 @@ const handList=u=>HAND[u][0].split(' ').map(k=>k==='nitro'?BADGES.nitro:{n:ICONS
 const CDN='https://cdn.discordapp.com/badge-icons/';
 /* hand-set badges first, then anything extra the worker reports. Nitro stays as set by hand. */
 const withLive=(list,m,bs)=>{const have=new Set(list.map(b=>b.n));return list.concat(badgeList({...m,banner:'',avatar:''},{...bs,banner:''}).filter(b=>!have.has(b.n)&&b.n!=='Nitro'))};
-/* the worker's live tag wins if it differs from the hand-set one */
-const tagEl=(u,live)=>{let t=HAND[u]&&TAGS[HAND[u][1]];if(live&&live.text&&(!t||t[0]!==live.text))t=[live.text,live.badge];return t?`<span class="pc-tag">${t[1]?`<img alt="" src="${esc(t[1])}">`:''}${esc(t[0])}</span>`:''};
+/* anyone shown as boosting gets the Nitro badge too */
+const boostNitro=l=>l.some(b=>b.n==='Server Booster')&&!l.some(b=>b.n==='Nitro')?[BADGES.nitro,...l]:l;
+/* the worker's live tag and official icon win. null means they took the tag off; the hand-set one is only the backup */
+const tagEl=(u,live)=>{if(live===null)return'';const h=HAND[u]&&TAGS[HAND[u][1]];const t=live&&live.text?[live.text,live.badge||(h&&h[0]===live.text?h[1]:'')]:h;
+  return t?`<span class="pc-tag">${t[1]?`<img alt="" src="${esc(t[1])}"${h&&h[0]===t[0]?` onerror="this.onerror=null;this.src='${h[1]}'"`:''}>`:''}${esc(t[0])}</span>`:''};
 const badgeEl=b=>b.img?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${b.img}" onerror="this.onerror=null;this.src='${b.img}'"></span>`:b.svg?`<span class="pc-bg img" title="${esc(b.n)}" role="img" aria-label="${esc(b.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg></span>`:b.h?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${IMG_PROXY}/badge-icons/${b.h}.png" data-alt="https://cdn.discordapp.com/badge-icons/${b.h}.png" data-n="${esc(b.n)}" onerror="badgeFail(this)"></span>`:`<span class="pc-bg">${esc(b.n)}</span>`;
 function badgeFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else i.parentNode.remove()}
 /* people with a private profile: paste their Discord ID (or username) here. Discord has no way to tell a bot who is private. */
@@ -494,7 +520,7 @@ function renderTeam(groups){
       const dot=STI[st]?`<i class="pc-st ${st}" title="${LABEL[st]}" role="img" aria-label="${LABEL[st]}">${stSvg(st)}</i>`:'';
       const pid=String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
       const priv=!!(m.private||bs.private||PRIVATE.includes(pid)||PRIVATE.includes(String(m.user||'')));
-      const bl=priv?[]:HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs);
+      const bl=priv?[]:boostNitro(HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs));
       const bioT=m.bio||bs.bio;
       const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
       return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
@@ -525,17 +551,27 @@ if(fine){const T=$('#team');
 }
 if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.groups&&d.groups.length)renderTeam(d.groups)}).catch(()=>{});
 
+/* booster numbers: boosts come from the invite, the number of people from the staff worker */
+(async()=>{
+  const put=(id,n)=>{if(Number.isInteger(n))document.getElementById(id).textContent=n.toLocaleString('en-US')};
+  try{const d=await(await fetch('https://discord.com/api/v9/invites/yvs?with_counts=true')).json();put('boCount',d.guild&&d.guild.premium_subscription_count)}catch(_){}
+  try{const d=await(await fetch(STAFF_API+'/boosters',{cache:'no-store'})).json();put('boPeople',d.boosters);put('boCount',d.boosts)}catch(_){}
+})();
+
 /* =============== tabs =============== */
 (()=>{
   const tabs=[...document.querySelectorAll('.tab')],ind=$('#ind'),staff=$('#staff'),home=$('#home');
   function place(){const a=document.querySelector('.tab.on');if(!a)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)'}
   function show(v){
-    const open=v==='staff';
-    if(document.body.classList.contains('sf-open')===open)return;
-    document.body.classList.toggle('sf-open',open);
+    const open=v!=='home',bo=$('#boost');
+    document.body.classList.toggle('sf-open',v==='staff');
+    document.body.classList.toggle('bo-open',v==='boost');
+    bo.setAttribute('aria-hidden',v!=='boost');
+    if(v==='boost')bo.scrollTop=0;
     tabs.forEach(t=>{const on=t.dataset.view===v;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
-    staff.setAttribute('aria-hidden',!open);
-    if(open){staff.scrollTop=0;home.setAttribute('inert','')}else home.removeAttribute('inert');
+    staff.setAttribute('aria-hidden',v!=='staff');
+    if(v==='staff')staff.scrollTop=0;
+    if(open){home.setAttribute('inert','')}else home.removeAttribute('inert');
     place();
   }
   tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
