@@ -149,7 +149,7 @@ svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;colo
 /* home slides up and away, staff slides up in */
 .page{transition:transform .85s cubic-bezier(.7,0,.2,1),opacity .6s ease,filter .6s ease,visibility 0s 0s}
 body.sf-open,body.hf-open{overflow:hidden}
-body.ab-open .page,body.bo-open .page{opacity:0;visibility:hidden;pointer-events:none}
+body.sh-open .page,body.ab-open .page,body.bo-open .page{opacity:0;visibility:hidden;pointer-events:none}
 .bo-nums{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
 .bo-box{padding:20px 26px;border-radius:16px;background:#0c1019;border:1px solid var(--line);min-width:180px}
 .bo-box b{display:block;font-size:44px;color:#ff7df5;line-height:1.1}
@@ -159,10 +159,10 @@ body.ab-open .page,body.bo-open .page{opacity:0;visibility:hidden;pointer-events
 .bo-perks li{padding:16px 18px;border-radius:14px;background:#0c1019;border:1px solid var(--line)}
 body.sf-open .page,body.hf-open .page{transform:translateY(-90px) scale(.97);opacity:0;filter:blur(8px);visibility:hidden;pointer-events:none;transition:transform .85s cubic-bezier(.7,0,.2,1),opacity .5s ease,filter .5s ease,visibility 0s .85s}
 
-#staff,#boost,#hof,#about{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);
+#staff,#boost,#hof,#about,#shame{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);
   background:linear-gradient(180deg,rgba(5,7,12,.55),rgba(5,7,12,.82));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s .85s}
-body.sf-open #staff,body.bo-open #boost,body.hf-open #hof,body.ab-open #about{visibility:visible;transform:none;transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+body.sf-open #staff,body.bo-open #boost,body.hf-open #hof,body.ab-open #about,body.sh-open #shame{visibility:visible;transform:none;transition:transform .85s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
 .ab-lead{max-width:640px;color:#d6deed;font-weight:600;font-size:17px;line-height:1.6;margin:0 0 28px}
 .ab-sub{max-width:640px;color:#c3cde0;font-weight:500;line-height:1.6;margin:6px 0 16px}
 .rules{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px;max-width:760px;counter-reset:r}
@@ -181,6 +181,49 @@ body.sf-open #staff,body.bo-open #boost,body.hf-open #hof,body.ab-open #about{vi
 .faq summary svg{width:16px;height:16px;flex:none;color:var(--mute);transition:transform .3s}
 .faq details[open] summary svg{transform:rotate(45deg)}
 .faq p{margin:0;padding:0 18px 18px;color:#c3cde0;font-weight:500;line-height:1.6}
+.sh-new{display:grid;gap:12px;max-width:760px;padding:20px;border-radius:16px;background:#0c1019;border:1px solid var(--line);margin:0 0 32px}
+.sh-new .bo-h{margin:0}
+.sh-new input[type=text],.sh-new textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#07090e;color:#f4f7ff;font:inherit;font-weight:600;resize:vertical}
+.sh-new input:focus,.sh-new textarea:focus{outline:none;border-color:rgba(170,200,255,.55)}
+.sh-drop{padding:22px;border-radius:12px;border:1.5px dashed rgba(170,200,255,.3);color:var(--mute);font-weight:700;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.sh-drop:hover,.sh-drop.on,.sh-drop:focus-visible{border-color:var(--ice);background:rgba(170,200,255,.06);outline:none;color:#fff}
+.sh-prev{display:flex;flex-wrap:wrap;gap:10px}
+.sh-prev span{position:relative;width:96px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.sh-prev img{width:100%;height:100%;object-fit:cover}
+.sh-prev button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.sh-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sh-row span{color:var(--mute);font-weight:600;font-size:14px}
+.sh-list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.sh-card{border-radius:16px;background:#0c1019;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.sh-imgs{display:grid;gap:2px;background:#000}
+.sh-imgs.n2,.sh-imgs.n4{grid-template-columns:1fr 1fr}
+.sh-imgs.n3,.sh-imgs.n5,.sh-imgs.n6{grid-template-columns:1fr 1fr 1fr}
+.sh-imgs button{padding:0;border:0;background:#000;cursor:zoom-in;display:block;aspect-ratio:16/10;overflow:hidden}
+.sh-imgs.n1 button{aspect-ratio:auto;max-height:420px}
+.sh-imgs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.sh-imgs.n1 img{object-fit:contain}
+.sh-imgs button:hover img{transform:scale(1.04)}
+.sh-bd{padding:16px 18px 18px;display:grid;gap:6px}
+.sh-bd h3{margin:0;font-size:19px;color:#f4f7ff}
+.sh-bd p{margin:0;color:#c3cde0;font-weight:500;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.sh-bd small{color:var(--mute);font-weight:600}
+.sh-del{justify-self:start;margin-top:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,63,67,.5);background:transparent;color:#ff8a8d;font-weight:700;font-size:13px;cursor:pointer}
+.sh-del:hover{background:rgba(242,63,67,.12)}
+#shLb{position:fixed;inset:0;z-index:60;background:rgba(3,5,9,.92);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+#shLb[hidden]{display:none}
+#shLb img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-width:560px){.tab svg{display:none}.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.tab{padding:9px 13px}}
+.adm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:760px;padding:14px 16px;border-radius:14px;background:#0c1019;border:1px solid var(--line);margin:0 0 28px}
+.adm[hidden]{display:none}
+.adm b{color:#f4f7ff;margin-right:4px}
+.adm input,.adm select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#07090e;color:#f4f7ff;font:inherit;font-weight:600;min-width:0}
+.adm input{flex:1 1 200px}
+.adm input:focus,.adm select:focus{outline:none;border-color:rgba(170,200,255,.55)}
+.adm-m{flex-basis:100%;color:var(--mute);font-weight:600;font-size:14px}
+.pc-rm{position:absolute;top:10px;right:10px;z-index:5;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
+.pc:hover .pc-rm,.pc-rm:focus-visible{opacity:1}
+.pc-rm:hover{background:#f23f43}
+@media(hover:none){.pc-rm{opacity:1}}
 .sf-wrap{max-width:1160px;margin:0 auto;padding:128px 32px 80px}
 .sf-head{margin-bottom:44px}
 .sf-head h2{font-weight:800;font-size:clamp(44px,7vw,76px);letter-spacing:-.045em;line-height:1.05;color:#f4f7ff;text-shadow:0 6px 50px rgba(150,180,240,.28)}
@@ -217,7 +260,7 @@ body.sf-open .pc:hover,body.hf-open .pc:hover{transform:translateY(-6px);transit
 .pc-rl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .pc-rls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .sf-head,.sf-title{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-body.sf-open .sf-head,body.sf-open .sf-title,body.bo-open .sf-head,body.hf-open .sf-head,body.hf-open .sf-title,body.ab-open .sf-head{opacity:1;transform:none;transition-delay:.3s}
+body.sf-open .sf-head,body.sf-open .sf-title,body.bo-open .sf-head,body.hf-open .sf-head,body.hf-open .sf-title,body.ab-open .sf-head,body.sh-open .sf-head{opacity:1;transform:none;transition-delay:.3s}
 @media(max-width:980px){.sf-wrap{padding:118px 20px 60px}}
 .tab{white-space:nowrap}
 @media(max-width:700px){.sf-wrap{padding-top:156px}}
@@ -412,6 +455,7 @@ body.sf-open .sf-desc,body.hf-open .sf-desc{opacity:1;transition-delay:.4s}
   <button class="tab on" type="button" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
   <button class="tab" type="button" data-view="staff" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 2.8v6.2c0 5-3.4 8.4-8.5 10-5.1-1.6-8.5-5-8.5-10V5.3z"/><path d="M12 6.5l5 1.6v3.6c0 3-2 5-5 6.2-3-1.2-5-3.2-5-6.2V8.1z"/></svg>Staff</button>
   <button class="tab" type="button" data-view="hof" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 01-10 0zM7 5H3.5v1.5A3.5 3.5 0 007 10M17 5h3.5v1.5A3.5 3.5 0 0117 10M12 14v4M8 21h8M9.5 18h5"/></svg>Hall of Fame</button>
+  <button class="tab" type="button" data-view="shame" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 00-5 14.2V21h10v-3.8A8 8 0 0012 3zM9 11.5h.01M15 11.5h.01M10 17v4M14 17v4"/></svg>Hall of Shame</button>
   <button class="tab" type="button" data-view="boost" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-4-6-4-5-1.5.7 1.7 3.5 1.5 5 1.5zM12 8c1.5-4 6-4 5-1.5-.7 1.7-3.5 1.5-5 1.5z"/></svg>Perks</button>
   <button class="tab" type="button" data-view="about" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.700-2.5 2-2.5 4M12 17h.01"/></svg>About</button>
 </nav>
@@ -484,9 +528,26 @@ body.sf-open .sf-desc,body.hf-open .sf-desc{opacity:1;transition-delay:.4s}
   </div>
 </section>
 
+<section id="shame" aria-hidden="true" aria-label="Hall of Shame">
+  <div class="sf-wrap">
+    <header class="sf-head"><h2>Hall of Shame</h2><p>Screenshots of people who messed up in /yvs.</p></header>
+    <form class="sh-new" id="shNew" hidden>
+      <h3 class="bo-h">Add to the Hall of Shame</h3>
+      <input type="text" id="shTitle" maxlength="80" placeholder="Title" autocomplete="off">
+      <textarea id="shDesc" maxlength="1000" rows="4" placeholder="Description"></textarea>
+      <div class="sh-drop" id="shDrop" tabindex="0">Paste, drop or click to add screenshots<input type="file" id="shFile" accept="image/*" multiple hidden></div>
+      <div class="sh-prev" id="shPrev"></div>
+      <div class="sh-row"><span id="shMsg"></span><button class="me-b go" type="submit" id="shGo">Post</button></div>
+    </form>
+    <div class="sh-list" id="shList"></div>
+  </div>
+</section>
+<div id="shLb" hidden><img alt=""></div>
+
 <section id="hof" aria-hidden="true" aria-label="Hall of Fame">
   <div class="sf-wrap">
     <header class="sf-head"><h2>Hall of Fame</h2><p>The people who stand out in /yvs.</p></header>
+    <form class="adm" data-kind="hof" hidden><b>Add someone</b><input type="text" inputmode="numeric" placeholder="Discord user ID" autocomplete="off" aria-label="Discord user ID"><select aria-label="Group"><option>Iconic</option><option>Hall of Fame</option><option>Recognised</option><option>Known</option></select><button class="me-b go" type="submit">Add</button><span class="adm-m"></span></form>
     <div id="hofTeam"></div>
   </div>
 </section>
@@ -494,6 +555,7 @@ body.sf-open .sf-desc,body.hf-open .sf-desc{opacity:1;transition-delay:.4s}
 <section id="staff" aria-hidden="true" aria-label="Staff team">
   <div class="sf-wrap">
     <header class="sf-head"><h2>Staff</h2><p>The people who keep /yvs running.</p></header>
+    <form class="adm" data-kind="staff" hidden><b>Add someone</b><input type="text" inputmode="numeric" placeholder="Discord user ID" autocomplete="off" aria-label="Discord user ID"><select aria-label="Group"><option>Managers</option><option>Staff Managers</option><option>Staff</option></select><button class="me-b go" type="submit">Add</button><span class="adm-m"></span></form>
     <div id="team"></div>
   </div>
 </section>
@@ -686,6 +748,7 @@ const lanMember=m=>{const id=pidOf(m),l=LAN[id];if(!l||!l.discord_user)return m;
   if(!o.avatar&&u.avatar)o.avatar=`https://cdn.discordapp.com/avatars/${id}/${u.avatar}.${u.avatar.startsWith('a_')?'gif':'png'}?size=256`;
   const pg=u.primary_guild;if(pg&&pg.tag&&pg.identity_enabled!==false)o.guildTag={text:pg.tag,badge:pg.badge&&pg.identity_guild_id?`https://cdn.discordapp.com/clan-badges/${pg.identity_guild_id}/${pg.badge}.png?size=64`:''};
   return o};
+const isOwn=()=>{const a=window.YVSAUTH;return !!(a&&a.tok()&&a.me()&&a.me().owner)};
 const lanGroups=gs=>(gs||[]).map(g=>({...g,members:g.members.map(lanMember)}));
 function lanDot(id,st){const av=document.querySelector(`.pc[data-id="${CSS.escape(String(id))}"] .pc-av`);if(!av)return;
   document.querySelectorAll(`.pc[data-id="${CSS.escape(String(id))}"] .pc-av`).forEach(a=>{let i=a.querySelector('.pc-st');
@@ -726,6 +789,7 @@ function renderTeam(groups,sel,hof,quiet){if(hof)HOFG=groups;else LAST=groups;
       const bioT=m.bio||bs.bio;
       const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
       return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
+        ${isOwn()&&g.role!=='Owners'?`<button class="pc-rm" type="button" data-kind="${hof?'hof':'staff'}" data-group="${esc(g.role)}" data-id="${esc(pid)}" title="Remove from ${esc(g.role)}" aria-label="Remove from ${esc(g.role)}">\u00d7</button>`:''}
         <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.customBanner?pic(m.customBanner):m.banner?pic(m.banner):''}</div>
         ${av}${dot}</div>
         <div class="pc-bd">
@@ -773,7 +837,7 @@ const reload=async()=>{try{renderTeam((await(await fetch(STAFF_API,{cache:'no-st
 const shrink=(f,w,h,q)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),s=Math.max(w/i.width,h/i.height);x.drawImage(i,(w-i.width*s)/2,(h-i.height*s)/2,i.width*s,i.height*s);URL.revokeObjectURL(u);let d=c.toDataURL('image/jpeg',q);while(d.length>115000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length>115000?no():ok(d)};i.onerror=no;i.src=u});
 let ME=null;
 const menu=document.createElement('div');menu.id='meMenu';menu.hidden=true;document.body.appendChild(menu);
-const paint=()=>{btn.classList.remove('open');if(!T||!ME){btn.textContent=T?'Account':'Log in / Sign up';return}
+const paint=()=>{dispatchEvent(new Event('yvs-me'));btn.classList.remove('open');if(!T||!ME){btn.textContent=T?'Account':'Log in / Sign up';return}
   btn.innerHTML=(ME.avatar?`<img class="me-av" alt="" src="${esc(ME.avatar)}">`:'')+`<span>@${esc(ME.user||ME.name||'account')}</span><svg class="me-ar" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 const logout=()=>{localStorage.removeItem(K);T='';ME=null;box.hidden=true;menu.hidden=true;paint()};
 const closeMenu=()=>{menu.hidden=true;btn.classList.remove('open')};
@@ -826,6 +890,7 @@ async function openMe(){
     else{sv.textContent='Save badges';sv.classList.add('bad');msg('Could not save. Make sure the worker is updated.');setTimeout(()=>sv.classList.remove('bad'),600)}}
 }
 if(location.hash.startsWith('#token=')){T=location.hash.slice(7);localStorage.setItem(K,T);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{const t=document.querySelector('[data-view="staff"]');t&&t.click();openMe()},700)}
+window.YVSAUTH={tok:()=>T,me:()=>ME};
 paint();
 if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.json();paint()}).catch(()=>{});
 })();
@@ -837,14 +902,79 @@ if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.jso
   try{const d=await(await fetch(STAFF_API+'/boosters',{cache:'no-store'})).json();put('boPeople',d.boosters);put('boCount',d.boosts)}catch(_){}
 })();
 
+
+/* =============== hall of shame: everyone can look, only owners can post =============== */
+(()=>{
+  const list=$('#shList'),form=$('#shNew'),drop=$('#shDrop'),file=$('#shFile'),prev=$('#shPrev'),msg=$('#shMsg'),go=$('#shGo'),lb=$('#shLb');
+  let pend=[],items=[],busy=false;
+  const owner=()=>{const a=window.YVSAUTH;return !!(a&&a.tok()&&a.me()&&a.me().owner)};
+  const auth=()=>({'Content-Type':'application/json',Authorization:'Bearer '+window.YVSAUTH.tok()});
+  const shrink=f=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onerror=()=>{URL.revokeObjectURL(u);no()};
+    i.onload=()=>{URL.revokeObjectURL(u);let sc=Math.min(1,1600/Math.max(i.width,i.height)),q=.85,d;
+      for(let k=0;k<14;k++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*sc));c.height=Math.max(1,Math.round(i.height*sc));
+        const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+        d=c.toDataURL('image/jpeg',q);if(d.length<=850000)return ok(d);if(q>.5)q-=.1;else sc*=.8}
+      no()};i.src=u});
+  function drawPrev(){prev.innerHTML=pend.map((p,k)=>`<span><img alt="" src="${p}"><button type="button" data-k="${k}" aria-label="Remove">×</button></span>`).join('')}
+  async function addFiles(fs){fs=[...fs].filter(f=>/^image\//.test(f.type));if(!fs.length)return;msg.textContent='Adding...';
+    for(const f of fs){if(pend.length>=6){msg.textContent='Max 6 images.';break}try{pend.push(await shrink(f));msg.textContent=''}catch(_){msg.textContent='One image did not work.'}}drawPrev()}
+  prev.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;pend.splice(+b.dataset.k,1);drawPrev()};
+  drop.onclick=()=>file.click();
+  drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+  file.onchange=()=>{addFiles(file.files);file.value=''};
+  ['dragenter','dragover'].forEach(t=>form.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+  ['dragleave','drop'].forEach(t=>form.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+  form.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+  addEventListener('paste',e=>{if(!document.body.classList.contains('sh-open')||form.hidden)return;const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});
+  form.onsubmit=async e=>{e.preventDefault();if(busy)return;const title=$('#shTitle').value.trim(),desc=$('#shDesc').value.trim();
+    if(!title&&!pend.length){msg.textContent='Add a title or an image.';return}
+    busy=true;go.disabled=true;go.textContent='Posting...';
+    try{const ids=[];for(let k=0;k<pend.length;k++){msg.textContent=`Uploading image ${k+1} of ${pend.length}...`;
+        const r=await fetch(STAFF_API+'/shame/img',{method:'POST',headers:auth(),body:JSON.stringify({data:pend[k]})});if(!r.ok)throw 0;ids.push((await r.json()).id)}
+      msg.textContent='Saving...';const r=await fetch(STAFF_API+'/shame',{method:'POST',headers:auth(),body:JSON.stringify({title,desc,images:ids})});if(!r.ok)throw 0;
+      $('#shTitle').value='';$('#shDesc').value='';pend=[];drawPrev();msg.textContent='Posted.';load()}
+    catch(_){msg.textContent='Could not post. Make sure you are logged in as owner and the worker is updated.'}
+    busy=false;go.disabled=false;go.textContent='Post'};
+  const when=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  function draw(){const own=owner();
+    list.innerHTML=items&&items.length?items.map(it=>`<article class="sh-card"><div class="sh-imgs n${it.images.length}">${it.images.map(u=>`<button type="button" data-u="${esc(u)}"><img loading="lazy" alt="" src="${esc(u)}"></button>`).join('')}</div>
+      <div class="sh-bd">${it.title?`<h3>${esc(it.title)}</h3>`:''}${it.desc?`<p>${esc(it.desc)}</p>`:''}<small>${when(it.at)}</small>${own?`<button class="sh-del" type="button" data-d="${esc(it.id)}">Delete</button>`:''}</div></article>`).join(''):`<p class="hof-empty">${items===null?'The Hall of Shame could not load right now.':'Nobody here yet.'}</p>`}
+  async function load(){try{const r=await fetch(STAFF_API+'/shame',{cache:'no-store'});const d=await r.json();if(!d||!d.shame)throw 0;items=d.items}catch(_){items=null}draw()}
+  list.onclick=async e=>{const im=e.target.closest('button[data-u]');if(im){lb.firstElementChild.src=im.dataset.u;lb.hidden=false;return}
+    const d=e.target.closest('button[data-d]');if(d&&confirm('Delete this post?')){const r=await fetch(STAFF_API+'/shame/'+d.dataset.d,{method:'DELETE',headers:auth()});if(r.ok)load()}};
+  lb.onclick=()=>lb.hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+  const sync=()=>{form.hidden=!owner();draw()};
+  addEventListener('yvs-me',()=>{sync()});
+  window.loadShame=()=>{sync();load()};
+})();
+
+/* =============== owners: add / remove people on the Staff and Hall of Fame tabs =============== */
+(()=>{
+  const hdr=()=>({'Content-Type':'application/json',Authorization:'Bearer '+window.YVSAUTH.tok()});
+  const refresh=async kind=>{if(kind==='staff'){try{renderTeam((await(await fetch(STAFF_API,{cache:'no-store'})).json()).groups)}catch(_){}}else{HOFJ='';loadHof()}};
+  const post=(op,body)=>fetch(STAFF_API+'/admin/'+op,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(async r=>({ok:r.ok,d:await r.json().catch(()=>({}))}));
+  document.querySelectorAll('.adm').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const m=f.querySelector('.adm-m'),id=f.querySelector('input').value.trim(),btn=f.querySelector('button');
+    if(!id){m.textContent='Paste their Discord user ID first.';return}
+    btn.disabled=true;m.textContent='Adding...';
+    let r;try{r=await post('add',{kind:f.dataset.kind,group:f.querySelector('select').value,id})}catch(_){r={ok:false,d:{}}}
+    btn.disabled=false;
+    if(r.ok){m.textContent='Added '+(r.d.name||'them')+'.';f.querySelector('input').value='';refresh(f.dataset.kind)}
+    else m.textContent=r.d.error||'Could not add. Make sure the worker is updated and you are logged in as owner.'});
+  for(const sel of ['#team','#hofTeam'])$(sel).addEventListener('click',async e=>{const b=e.target.closest('.pc-rm');if(!b||!confirm('Remove them from '+b.dataset.group+'?'))return;
+    const r=await post('remove',{kind:b.dataset.kind,group:b.dataset.group,id:b.dataset.id}).catch(()=>({ok:false}));if(r.ok)refresh(b.dataset.kind);else alert((r.d&&r.d.error)||'Could not remove.')});
+  addEventListener('yvs-me',()=>{const o=isOwn();document.querySelectorAll('.adm').forEach(f=>f.hidden=!o);
+    if(LAST.length)renderTeam(LAST,'#team',false,true);if(HOFG.length)renderTeam(HOFG,'#hofTeam',true,true)});
+})();
+
 /* =============== tabs =============== */
 (()=>{
   const tabs=[...document.querySelectorAll('.tab')],ind=$('#ind'),staff=$('#staff'),home=$('#home');
-  function place(){const a=document.querySelector('.tab.on');if(!a)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)'}
+  function place(){const a=document.querySelector('.tab.on');if(!a)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)';const n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
   function show(v){
     const open=v!=='home',bo=$('#boost');
     document.body.classList.toggle('sf-open',v==='staff');
     document.body.classList.toggle('bo-open',v==='boost');
+    const sh=$('#shame');document.body.classList.toggle('sh-open',v==='shame');sh.setAttribute('aria-hidden',v!=='shame');if(v==='shame'){sh.scrollTop=0;loadShame()}
     const ab=$('#about');document.body.classList.toggle('ab-open',v==='about');ab.setAttribute('aria-hidden',v!=='about');if(v==='about')ab.scrollTop=0;
     bo.setAttribute('aria-hidden',v!=='boost');
     const hf=$('#hof');document.body.classList.toggle('hf-open',v==='hof');hf.setAttribute('aria-hidden',v!=='hof');if(v==='hof'){hf.scrollTop=0;loadHof()}
