@@ -616,7 +616,7 @@ if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{i
 /* staff login: log in with Discord, then change your own picture, background and which badges show */
 (()=>{
 const K='yvs_t';let T=localStorage.getItem(K)||'';
-const btn=$('#meBtn'),box=$('#meBox'),LOGIN=STAFF_API+'/auth/login?site=1';
+const btn=$('#meBtn'),box=document.getElementById('meBox')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'meBox',hidden:true})),LOGIN=STAFF_API+'/auth/login?site=1';
 const api=(p,o={})=>fetch(STAFF_API+p,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T}});
 const reload=async()=>{try{renderTeam((await(await fetch(STAFF_API,{cache:'no-store'})).json()).groups)}catch(_){}};
 const shrink=(f,w,h,q)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),s=Math.max(w/i.width,h/i.height);x.drawImage(i,(w-i.width*s)/2,(h-i.height*s)/2,i.width*s,i.height*s);URL.revokeObjectURL(u);let d=c.toDataURL('image/jpeg',q);while(d.length>115000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length>115000?no():ok(d)};i.onerror=no;i.src=u});
@@ -722,6 +722,5 @@ if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.jso
   addEventListener('pointerdown',()=>setTimeout(place,60));
 })();
 </script>
-<div id="meBox" hidden></div>
 </body>
 </html>
