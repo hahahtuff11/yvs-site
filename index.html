@@ -450,7 +450,7 @@ body.sf-open .sf-desc,body.hf-open .sf-desc{opacity:1;transition-delay:.4s}
 
 <section id="hof" aria-hidden="true" aria-label="Hall of Fame">
   <div class="sf-wrap">
-    <header class="sf-head"><h2>Hall of Fame</h2><p>The people who made /yvs what it is.</p></header>
+    <header class="sf-head"><h2>Hall of Fame</h2><p>The people who stand out in /yvs.</p></header>
     <div id="hofTeam"></div>
   </div>
 </section>
@@ -684,8 +684,8 @@ if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{i
 /* hall of fame: the worker reads the Discord roles (Iconic, Hall of Fame, Recognised, Known) and sends people already grouped */
 async function loadHof(){try{
   const d=await(await fetch(STAFF_API+'/hof',{cache:'no-store'})).json();
-  if(d&&d.groups&&d.groups.length)renderTeam(d.groups,'#hofTeam',true);
-  else if(!$('#hofTeam .pc'))$('#hofTeam').innerHTML=`<p class="hof-empty">${d&&d.error?'The Hall of Fame could not load right now.':'Nobody here yet.'}</p>`;
+  if(d&&d.hof&&d.groups&&d.groups.length)renderTeam(d.groups,'#hofTeam',true);
+  else if(!$('#hofTeam .pc'))$('#hofTeam').innerHTML=`<p class="hof-empty">${!d||!d.hof?'The Hall of Fame is being set up.':d.error?'The Hall of Fame could not load right now.':'Nobody here yet.'}</p>`;
 }catch(_){if(!$('#hofTeam .pc'))$('#hofTeam').innerHTML='<p class="hof-empty">The Hall of Fame could not load right now.</p>'}}
 loadHof();setInterval(()=>{if(!document.hidden)loadHof()},120000);
 
