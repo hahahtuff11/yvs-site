@@ -467,7 +467,10 @@ const HAND={"visiqon": ["nitro", "yvs"], "au6d": ["nitro", "ye"], "legacyofhorro
 BADGES.booster={n:'Server Booster',h:BADGES.booster.h,img:ICONS.boost[1]};
 const handList=u=>HAND[u][0].split(' ').map(k=>k==='nitro'?BADGES.nitro:{n:ICONS[k][0],img:ICONS[k][1]});
 const CDN='https://cdn.discordapp.com/badge-icons/';
-const tagEl=u=>{const t=HAND[u]&&TAGS[HAND[u][1]];return t?`<span class="pc-tag"><img alt="" src="${t[1]}">${esc(t[0])}</span>`:''};
+/* hand-set badges first, then anything extra the worker reports. Nitro stays as set by hand. */
+const withLive=(list,m,bs)=>{const have=new Set(list.map(b=>b.n));return list.concat(badgeList({...m,banner:'',avatar:''},{...bs,banner:''}).filter(b=>!have.has(b.n)&&b.n!=='Nitro'))};
+/* the worker's live tag wins if it differs from the hand-set one */
+const tagEl=(u,live)=>{let t=HAND[u]&&TAGS[HAND[u][1]];if(live&&live.text&&(!t||t[0]!==live.text))t=[live.text,live.badge];return t?`<span class="pc-tag">${t[1]?`<img alt="" src="${esc(t[1])}">`:''}${esc(t[0])}</span>`:''};
 const badgeEl=b=>b.img?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${b.img}" onerror="this.onerror=null;this.src='${b.img}'"></span>`:b.svg?`<span class="pc-bg img" title="${esc(b.n)}" role="img" aria-label="${esc(b.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.svg}</svg></span>`:b.h?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${IMG_PROXY}/badge-icons/${b.h}.png" data-alt="https://cdn.discordapp.com/badge-icons/${b.h}.png" data-n="${esc(b.n)}" onerror="badgeFail(this)"></span>`:`<span class="pc-bg">${esc(b.n)}</span>`;
 function badgeFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else i.parentNode.remove()}
 /* people with a private profile: paste their Discord ID (or username) here. Discord has no way to tell a bot who is private. */
@@ -491,14 +494,14 @@ function renderTeam(groups){
       const dot=STI[st]?`<i class="pc-st ${st}" title="${LABEL[st]}" role="img" aria-label="${LABEL[st]}">${stSvg(st)}</i>`:'';
       const pid=String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
       const priv=!!(m.private||bs.private||PRIVATE.includes(pid)||PRIVATE.includes(String(m.user||'')));
-      const bl=priv?[]:HAND[m.user]?handList(m.user):badgeList(m,bs);
+      const bl=priv?[]:HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs);
       const bioT=m.bio||bs.bio;
       const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
       return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
         <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.banner?pic(m.banner):''}</div>
         ${av}${dot}</div>
         <div class="pc-bd">
-          <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
+          <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user,m.guildTag)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
           <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span></div>
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
