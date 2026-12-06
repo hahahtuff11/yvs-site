@@ -262,6 +262,37 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
 .pc-bg.img:hover img{transform:translateY(-2px) scale(1.14)}
 .pc-box.pv p{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:600}
 .pc-box.pv svg{width:15px;height:15px;flex:none}
+#meBox{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(3,5,9,.7);backdrop-filter:blur(6px)}
+#meBox[hidden]{display:none}
+.me-card{width:min(440px,92vw);max-height:88vh;overflow:auto;padding:22px;border-radius:18px;background:#0c1019;border:1px solid rgba(205,215,234,.16);display:grid;gap:14px}
+.me-card h3{font-size:22px;font-weight:800}
+.me-s{color:var(--mute);font-size:13px}
+.me-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.me-row b{flex:1 1 90px}
+.me-b,.me-btn{cursor:pointer;padding:8px 14px;border-radius:10px;border:1px solid rgba(205,215,234,.2);background:rgba(168,184,214,.08);color:var(--ink);font:600 13px var(--font)}
+.me-btn{margin-top:16px;padding:10px 18px;border-radius:12px;font-size:14px}
+.me-b.go{background:#a78bfa;color:#07090e;border-color:#a78bfa}
+.me-bg{display:flex;flex-wrap:wrap;gap:8px}
+.me-t{display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid rgba(205,215,234,.16);font-size:13px;cursor:pointer}
+.me-t img{width:20px;height:20px;object-fit:contain}
+.me-top{position:fixed;top:46px;right:24px;z-index:8;margin:0;height:50px;padding:0 22px;border-radius:999px;background:rgba(10,14,22,.72);backdrop-filter:blur(12px);border-color:rgba(205,215,234,.18)}
+.me-top:hover{background:var(--ice);color:#07090e}
+@media(max-width:700px){.me-top{top:104px;right:12px;height:38px;padding:0 16px;font-size:13px}}
+@keyframes meIn{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes mePop{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes meFade{from{opacity:0}to{opacity:1}}
+@keyframes meRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes meGlow{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,0)}50%{box-shadow:0 0 24px -2px rgba(167,139,250,.55)}}
+.me-top{animation:meIn .7s .35s cubic-bezier(.2,.9,.3,1.2) backwards,meGlow 3.5s 1.2s ease-in-out infinite;transition:background .25s,color .25s,transform .25s}
+.me-top:hover{transform:translateY(-2px) scale(1.05)}
+.me-top:active{transform:scale(.96)}
+#meBox:not([hidden]){animation:meFade .25s ease backwards}
+#meBox:not([hidden]) .me-card{animation:mePop .5s cubic-bezier(.2,.9,.3,1.15) backwards}
+.me-card>*{animation:meRise .45s ease backwards}
+.me-card>:nth-child(2){animation-delay:.08s}.me-card>:nth-child(3){animation-delay:.12s}.me-card>:nth-child(4){animation-delay:.16s}.me-card>:nth-child(5){animation-delay:.2s}.me-card>:nth-child(6){animation-delay:.24s}.me-card>:nth-child(7){animation-delay:.28s}
+.me-b{transition:transform .2s,background .2s}.me-b:hover{transform:translateY(-2px);background:rgba(168,184,214,.2)}.me-b:active{transform:scale(.95)}
+.me-t{transition:transform .2s,background .2s,border-color .2s}.me-t:hover{transform:translateY(-2px)}
+.me-t:has(input:checked){border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.12)}
+@media(prefers-reduced-motion:reduce){.me-top,#meBox,.me-card,.me-card>*{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -286,6 +317,7 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
   </div>
 </div>
 
+<button class="me-btn me-top" id="meBtn" type="button">Log in / Sign up</button>
 <nav class="nav up" style="--i:0" id="nav" aria-label="Sections">
   <i class="ind" id="ind"></i>
   <button class="tab on" type="button" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
@@ -524,7 +556,8 @@ const BASE=new Map();TEAM.forEach(g=>g.members.forEach(m=>BASE.set(String(m.user
 
 /* the line under each role heading — edit the text here */
 const DESC={'Owners':'Owners of /yvs.','Managers':'Managers of /yvs, keeping the server running smoothly.','Staff Managers':'Staff Managers of /yvs, leading and supporting the staff team.','Staff':'Staff of /yvs, here to help in chat and voice.'};
-function renderTeam(groups){
+var BL={},LAST=[];
+function renderTeam(groups){LAST=groups;
   let n=0;
   $('#team').innerHTML=groups.map(g=>`<div class="sf-grp${g.role==='Owners'?' own':''}" style="--c:${g.role==='Owners'?'#000000':esc(g.color||'#9bb4e6')}">
     <div class="sf-title">${esc(g.role)} <em>— ${g.members.length}</em></div>
@@ -536,11 +569,11 @@ function renderTeam(groups){
       const dot=STI[st]?`<i class="pc-st ${st}" title="${LABEL[st]}" role="img" aria-label="${LABEL[st]}">${stSvg(st)}</i>`:'';
       const pid=String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
       const priv=!!(m.private||bs.private||PRIVATE.includes(pid)||PRIVATE.includes(String(m.user||'')));
-      const bl=priv?[]:extraById(m,forceNitro(m,boostNitro(HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs))));
+      const bl0=priv?[]:extraById(m,forceNitro(m,boostNitro(HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs))));BL[pid]=bl0;const bl=bl0.filter(b=>!(m.hide||[]).includes(b.n));
       const bioT=m.bio||bs.bio;
       const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
       return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
-        <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.banner?pic(m.banner):''}</div>
+        <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.customBanner?pic(m.customBanner):m.banner?pic(m.banner):''}</div>
         ${av}${dot}</div>
         <div class="pc-bd">
           <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user,m.guildTag)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
@@ -566,6 +599,39 @@ if(fine){const T=$('#team');
     c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--rx',(.5-y)*7+'deg');c.style.setProperty('--ry',(x-.5)*7+'deg')});
 }
 if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.groups&&d.groups.length)renderTeam(d.groups)}).catch(()=>{});
+
+/* staff login: log in with Discord, then change your own picture, background and which badges show */
+(()=>{
+const K='yvs_t';let T=localStorage.getItem(K)||'';
+const btn=$('#meBtn'),box=$('#meBox'),LOGIN=STAFF_API+'/auth/login?site=1';
+const api=(p,o={})=>fetch(STAFF_API+p,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T}});
+const reload=async()=>{try{renderTeam((await(await fetch(STAFF_API,{cache:'no-store'})).json()).groups)}catch(_){}};
+const shrink=(f,w,h,q)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),s=Math.max(w/i.width,h/i.height);x.drawImage(i,(w-i.width*s)/2,(h-i.height*s)/2,i.width*s,i.height*s);URL.revokeObjectURL(u);let d=c.toDataURL('image/jpeg',q);while(d.length>115000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length>115000?no():ok(d)};i.onerror=no;i.src=u});
+async function openMe(){
+  if(!T){location.href=LOGIN;return}
+  const r=await api('/me');
+  if(r.status===401){localStorage.removeItem(K);T='';location.href=LOGIN;return}
+  const me=await r.json();
+  if(!me.staff){box.innerHTML=`<div class="me-card" role="dialog" aria-label="Your account"><h3>${esc(me.name||'Your account')}</h3><p class="me-s">User</p><p class="me-s">Only staff can customise their profile.</p><div class="me-row"><button class="me-b" id="meOut">Log out</button><button class="me-b" id="meX">Close</button></div></div>`;box.hidden=false;box.onclick=e=>{if(e.target===box)box.hidden=true};$('#meX').onclick=()=>box.hidden=true;$('#meOut').onclick=()=>{localStorage.removeItem(K);T='';box.hidden=true;btn.textContent='Log in / Sign up'};return}
+  const list=BL[me.id]||[],m=LAST.flatMap(g=>g.members).find(x=>String(x.id)===me.id)||{},hide=new Set(me.hide);
+  box.innerHTML=`<div class="me-card" role="dialog" aria-label="Edit your card"><h3>${esc(m.name||'Your card')}</h3><p class="me-s">You can only change your own card.</p>
+  <div class="me-row"><b>Picture</b><label class="me-b">Upload<input type="file" accept="image/*" hidden data-k="avatar"></label><button class="me-b" data-r="avatar">Reset</button></div>
+  <div class="me-row"><b>Background</b><label class="me-b">Upload<input type="file" accept="image/*" hidden data-k="banner"></label><button class="me-b" data-r="banner">Reset</button></div>
+  <b>Badges to show</b><div class="me-bg">${[...new Set(list.map(b=>b.n))].map(n=>{const b=list.find(x=>x.n===n);return `<label class="me-t"><input type="checkbox" value="${esc(n)}"${hide.has(n)?'':' checked'}>${b.img?`<img alt="" src="${b.img}">`:''}${esc(n)}</label>`}).join('')||'<span class="me-s">No badges to show.</span>'}</div>
+  <div class="me-row"><button class="me-b go" id="meSave">Save badges</button><button class="me-b" id="meOut">Log out</button><button class="me-b" id="meX">Close</button></div><p class="me-s" id="meMsg"></p></div>`;
+  box.hidden=false;
+  const msg=t=>$('#meMsg').textContent=t;
+  box.onclick=e=>{if(e.target===box)box.hidden=true};
+  $('#meX').onclick=()=>box.hidden=true;
+  $('#meOut').onclick=()=>{localStorage.removeItem(K);T='';box.hidden=true;btn.textContent='Log in / Sign up'};
+  box.querySelectorAll('input[data-k]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;msg('Uploading...');try{const k=i.dataset.k,d=await shrink(f,k==='avatar'?256:720,k==='avatar'?256:270,.85),r=await api('/me/img?kind='+k,{method:'POST',body:JSON.stringify({data:d})});msg(r.ok?'Done.':'Could not save that image.');if(r.ok)reload()}catch(_){msg('That image did not work.')}});
+  box.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await api('/me/img?kind='+b.dataset.r,{method:'DELETE'});msg('Reset.');reload()});
+  $('#meSave').onclick=async()=>{const h=[...box.querySelectorAll('.me-bg input:not(:checked)')].map(i=>i.value),r=await api('/me',{method:'POST',body:JSON.stringify({hide:h})});msg(r.ok?'Saved.':'Could not save.');if(r.ok)reload()}
+}
+if(location.hash.startsWith('#token=')){T=location.hash.slice(7);localStorage.setItem(K,T);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{const t=document.querySelector('[data-view="staff"]');t&&t.click();openMe()},700)}
+btn.textContent=T?'Account':'Log in / Sign up';btn.onclick=openMe;
+if(T)api('/me').then(async r=>{if(r.status===401){localStorage.removeItem(K);T='';btn.textContent='Log in / Sign up';return}const me=await r.json();btn.textContent=me.staff?'Edit my card':me.name||'Account'}).catch(()=>{});
+})();
 
 /* booster numbers: boosts come from the invite, the number of people from the staff worker */
 (async()=>{
@@ -624,5 +690,6 @@ if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{i
   addEventListener('pointerdown',()=>setTimeout(place,60));
 })();
 </script>
+<div id="meBox" hidden></div>
 </body>
 </html>
