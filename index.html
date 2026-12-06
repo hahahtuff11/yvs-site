@@ -222,6 +222,17 @@ body.sf-open .sf-desc{opacity:1;transition-delay:.4s}
 .pc-av .pc-st.offline::after{background:transparent;border:4px solid #80848e}
 .pc-bgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pc-bg{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;color:#cdd7ea;background:rgba(168,184,214,.1);border:1px solid rgba(205,215,234,.16)}
+/* real Discord status icons (online / idle moon / dnd minus / offline ring) */
+.pc-av .pc-st::before,.pc-av .pc-st::after{content:none!important;display:none!important}
+.pc-av .pc-st{width:28px;height:28px;right:-6px;bottom:-6px;background:#0c1019;display:grid;place-items:center;cursor:help}
+.pc-st svg{width:16px;height:16px;stroke:none}
+/* badges: real Discord icons, text pill only as a fallback */
+.pc-bgs{gap:5px;align-items:center}
+.pc-bg.img{padding:0;border:0;background:none;border-radius:0;display:inline-flex}
+.pc-bg.img img{width:22px;height:22px;object-fit:contain;display:block;transition:transform .2s}
+.pc-bg.img:hover img{transform:translateY(-2px) scale(1.14)}
+.pc-box.pv p{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:600}
+.pc-box.pv svg{width:15px;height:15px;flex:none}
 </style>
 </head>
 <body class="locked">
@@ -370,6 +381,62 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const IMG_PROXY='https://yvs-img.astrokhs71.workers.dev';
 const pic=u=>{const d='https://cdn.discordapp.com/',p=u.startsWith(d);return `<img alt="" src="${esc(p?IMG_PROXY+'/'+u.slice(d.length):u)}" data-alt="${p?esc(u):''}" onerror="picFail(this)">`};
 function picFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else i.remove()}
+/* ---- status icons ---- */
+const LABEL={online:'Online',idle:'Idle',dnd:'Do not disturb',offline:'Offline'};
+const STI={
+  online:'<circle cx="8" cy="8" r="8" fill="#23a55a"/>',
+  idle:'<circle cx="8" cy="8" r="8" fill="#f0b232"/><circle cx="4" cy="4" r="4.3" fill="#0c1019"/>',
+  dnd:'<circle cx="8" cy="8" r="8" fill="#f23f43"/><rect x="3.5" y="6.5" width="9" height="3" rx="1.5" fill="#0c1019"/>',
+  offline:'<circle cx="8" cy="8" r="8" fill="#80848e"/><circle cx="8" cy="8" r="4" fill="#0c1019"/>'};
+const stSvg=k=>`<svg viewBox="0 0 16 16" aria-hidden="true">${STI[k]}</svg>`;
+
+/* ---- badges: icon hashes come from Discord's own badge-icons CDN ---- */
+const BADGES={
+  staff:{n:'Discord Staff',h:'5e74e9b61934fc1f67c65515d1f7e60d'},
+  partner:{n:'Partnered Server Owner',h:'3f9748e53446a137a052f3454e2de41e'},
+  hs_events:{n:'HypeSquad Events',h:'bf01d1073931f921909045f3a39fd264'},
+  bug1:{n:'Bug Hunter',h:'2717692c7dca7289b35297368a940dd0'},
+  bravery:{n:'HypeSquad Bravery',h:'8a88d63823d8a71cd5e390baa45efa02'},
+  brilliance:{n:'HypeSquad Brilliance',h:'011940fd013da3f7fb926e4a1cd2e618'},
+  balance:{n:'HypeSquad Balance',h:'3aa41de486fa12454c3761e8e223442e'},
+  early:{n:'Early Supporter',h:'7060786766c9c840eb3019e725d2b358'},
+  bug2:{n:'Bug Hunter Gold',h:'848f79194d4be5ff5f81505cbd0ce1e6'},
+  botdev:{n:'Early Verified Bot Developer',h:'6df5892e0f35b051f8b61eace34f4967'},
+  mod:{n:'Moderator Programs Alumni',h:'fee1624003e2fee35cb398e125dc479b'},
+  activedev:{n:'Active Developer',h:'6bdc42827a38498929a4920da12695d9'},
+  nitro:{n:'Nitro',h:'2ba85e8026a8614b640c2837bcdfe21b'},
+  booster:{n:'Server Booster',h:'51040c70d4f20a921ad6674ff86fc95c'},
+  legacy:{n:'Originally known as',h:'6de6d34650760ba5551a79732e98ed60'},
+  quest:{n:'Completed a Quest',h:'7d9ae358c8c5e118768335dbe68b4fb8'}};
+/* Discord public_flags bits -> badge key */
+const FLAGS=[[1,'staff'],[2,'partner'],[4,'hs_events'],[8,'bug1'],[64,'bravery'],[128,'brilliance'],[256,'balance'],[512,'early'],[16384,'bug2'],[131072,'botdev'],[262144,'mod'],[4194304,'activedev']];
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+const ALIAS={};for(const k in BADGES){ALIAS[norm(k)]=k;ALIAS[norm(BADGES[k].n)]=k}
+Object.assign(ALIAS,{discordnitro:'nitro',boost:'booster',boosting:'booster',serverbooster:'booster',pomelo:'legacy',legacyusername:'legacy',hypesquad:'balance',bughunter:'bug1',verifieddev:'botdev'});
+/* merges: worker data (public_flags, boosting, badges[]) + anything you list by hand in TEAM */
+function badgeList(m,b){
+  const out=[],seen=new Set();
+  const add=k=>{if(BADGES[k]&&!seen.has(k)){seen.add(k);out.push(BADGES[k])}};
+  const fl=Number(m.public_flags??m.flags??b.public_flags??0)||0;
+  FLAGS.forEach(([bit,k])=>{if(fl&bit)add(k)});
+  if(m.boosting||m.premium_since||b.boosting)add('booster');
+  [...(m.badges||[]),...(b.badges||[])].forEach(x=>{
+    if(x&&typeof x==='object'){ /* Discord profile shape: {id,description,icon} */
+      const k=ALIAS[norm(x.id||x.description||'')];
+      if(k)add(k);else if(x.icon&&!seen.has(x.icon)){seen.add(x.icon);out.push({n:x.description||x.id||'Badge',h:x.icon})}
+      return}
+    const s=String(x||''),k=ALIAS[norm(s)];
+    if(k)add(k);else if(s&&!seen.has(s)){seen.add(s);out.push({n:s})}});
+  return out}
+const badgeEl=b=>b.h?`<span class="pc-bg img" title="${esc(b.n)}"><img alt="${esc(b.n)}" src="${IMG_PROXY}/badge-icons/${b.h}.png" data-alt="https://cdn.discordapp.com/badge-icons/${b.h}.png" data-n="${esc(b.n)}" onerror="badgeFail(this)"></span>`:`<span class="pc-bg">${esc(b.n)}</span>`;
+function badgeFail(i){if(i.dataset.alt){i.src=i.dataset.alt;i.dataset.alt=''}else{const p=i.parentNode;p.className='pc-bg';p.textContent=i.dataset.n}}
+/* people with a private profile: paste their Discord ID (or username) here. Discord has no way to tell a bot who is private. */
+const PRIVATE=[
+  // '1323749737047789661',
+];
+/* hand-written TEAM entries (bio, badges, status) are used when the worker doesn't send them */
+const BASE=new Map();TEAM.forEach(g=>g.members.forEach(m=>BASE.set(String(m.user||'').toLowerCase(),m)));
+
 /* the line under each role heading — edit the text here */
 const DESC={'Owners':'Owners of /yvs.','Managers':'Managers of /yvs, keeping the server running smoothly.','Staff Managers':'Staff Managers of /yvs, leading and supporting the staff team.','Staff':'Staff of /yvs, here to help in chat and voice.'};
 function renderTeam(groups){
@@ -379,30 +446,35 @@ function renderTeam(groups){
     ${DESC[g.role]?`<p class="sf-desc">${esc(DESC[g.role])}</p>`:''}
     <div class="sf-grid">${g.members.map(m=>{
       const av=`<div class="pc-av ini"><span>${esc((String(m.name||'').match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase())}</span>${m.avatar?pic(m.avatar):''}`;
-      const dot=m.status?`<i class="pc-st ${esc(m.status)}"></i>`:'';
-      const bio=m.bio?`<div class="pc-box"><h4>About me</h4><p>${esc(m.bio)}</p></div>`:'';
+      const bs=BASE.get(String(m.user||'').toLowerCase())||{};
+      const st=m.status||bs.status;
+      const dot=STI[st]?`<i class="pc-st ${st}" title="${LABEL[st]}" role="img" aria-label="${LABEL[st]}">${stSvg(st)}</i>`:'';
+      const pid=String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
+      const priv=!!(m.private||bs.private||PRIVATE.includes(pid)||PRIVATE.includes(String(m.user||'')));
+      const bl=priv?[]:badgeList(m,bs);
+      const bioT=m.bio||bs.bio;
+      const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
       return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
         <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.banner?pic(m.banner):''}</div>
         ${av}${dot}</div>
         <div class="pc-bd">
-          <b class="pc-dn">${esc(m.name)}</b><span class="pc-un">${esc(m.user)}</span>
+          <b class="pc-dn">${esc(m.name)}</b><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>
           <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span></div>
-          ${m.badges&&m.badges.length?`<div class="pc-bgs">${m.badges.map(b=>`<span class="pc-bg">${esc(b)}</span>`).join('')}</div>`:''}
+          ${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
 }
 renderTeam(TEAM);
 
 /* live online / idle / dnd dots: re-read them from the staff worker every 30 seconds */
-const LABEL={online:'Online',idle:'Idle',dnd:'Do not disturb',offline:'Offline'};
 async function loadStatus(){try{
   const d=await(await fetch(STAFF_API,{cache:'no-store'})).json();
   for(const m of d.groups.flatMap(g=>g.members)){
     const av=document.querySelector(`.pc[data-id="${CSS.escape(String(m.id))}"] .pc-av`);if(!av)continue;
     let i=av.querySelector('.pc-st');
-    if(!LABEL[m.status]){if(i)i.remove();continue}
+    if(!STI[m.status]){if(i)i.remove();continue}
     if(!i){i=document.createElement('i');av.appendChild(i)}
-    i.className='pc-st '+m.status;i.title=LABEL[m.status]}
+    i.className='pc-st '+m.status;i.title=LABEL[m.status];i.innerHTML=stSvg(m.status)}
 }catch(_){}}
 setTimeout(loadStatus,4000);setInterval(()=>{if(!document.hidden)loadStatus()},30000);
 if(fine){const T=$('#team');
