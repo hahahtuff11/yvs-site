@@ -210,6 +210,8 @@ body.sf-open .sf-head,body.sf-open .sf-title,body.bo-open .sf-head,body.hf-open 
 .sf-grp.own .pc-rl{background:#000;color:#fff;border-color:rgba(255,255,255,.16)}
 .sf-grp.own .pc-rl::before{display:none}
 .sf-grp.own .pc-rl{padding-left:10px}
+.pc-rl.own{background:#000;color:#fff;border-color:rgba(255,255,255,.16);padding-left:10px}
+.pc-rl.own::before{display:none}
 .pc-bn{overflow:hidden}
 .pc-bn img,.pc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-av img{border-radius:50%}
@@ -639,8 +641,13 @@ const BASE=new Map();TEAM.forEach(g=>g.members.forEach(m=>BASE.set(String(m.user
 
 /* the line under each role heading — edit the text here */
 const DESC={'Owners':'Owners of /yvs.','Managers':'Managers of /yvs, keeping the server running smoothly.','Staff Managers':'Staff Managers of /yvs, leading and supporting the staff team.','Staff':'Staff of /yvs, here to help in chat and voice.','Iconic':'Iconic members of /yvs.','Hall of Fame':'Hall of Fame members of /yvs.','Recognised':'Recognised members of /yvs.','Known':'Known members of /yvs.'};
-var BL={},LAST=[];
-function renderTeam(groups,sel,hof){if(!hof)LAST=groups;
+var BL={},LAST=[],HOFG=[],HOFJ='',SIGS={};
+/* everyone's other roles: a manager who is also Iconic shows both, on the Staff tab and on the Hall of Fame tab */
+const pidOf=m=>String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
+function roleMap(src){const r=new Map();for(const g of src||[])for(const x of g.members){const id=pidOf(x);if(!id)continue;
+  const own=g.role==='Owners';if(!r.has(id))r.set(id,[]);r.get(id).push({tag:g.tag||g.role.replace(/s$/,''),color:own?'#000000':(g.color||'#9bb4e6'),own})}return r}
+function renderTeam(groups,sel,hof,quiet){if(hof)HOFG=groups;else LAST=groups;
+  const ROLEX=roleMap(hof?LAST:HOFG);
   let n=0;
   $(sel||'#team').innerHTML=groups.map(g=>`<div class="sf-grp${g.role==='Owners'?' own':''}" style="--c:${g.role==='Owners'?'#000000':esc(g.color||'#9bb4e6')}">
     <div class="sf-title">${esc(g.role)} <em>— ${g.members.length}</em></div>
@@ -660,9 +667,11 @@ function renderTeam(groups,sel,hof){if(!hof)LAST=groups;
         ${av}${dot}</div>
         <div class="pc-bd">
           <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user,m.guildTag,pid)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
-          <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span></div>
+          <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span>${(ROLEX.get(pid)||[]).map(x=>`<span class="pc-rl${x.own?' own':''}" style="--c:${esc(x.color)}">${esc(x.tag)}</span>`).join('')}</div>
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
+  if(!quiet){const mine=JSON.stringify([...roleMap(groups)]),k=hof?'h':'s';
+    if(SIGS[k]!==mine){SIGS[k]=mine;const other=hof?LAST:HOFG;if(other&&other.length)renderTeam(other,hof?'#team':'#hofTeam',!hof,true)}}
 }
 renderTeam(TEAM);
 
@@ -686,7 +695,7 @@ if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{i
 /* hall of fame: the worker reads the Discord roles (Iconic, Hall of Fame, Recognised, Known) and sends people already grouped */
 async function loadHof(){try{
   const d=await(await fetch(STAFF_API+'/hof',{cache:'no-store'})).json();
-  if(d&&d.hof&&d.groups&&d.groups.length)renderTeam(d.groups,'#hofTeam',true);
+  if(d&&d.hof&&d.groups&&d.groups.length){const j=JSON.stringify(d.groups);if(j!==HOFJ){HOFJ=j;renderTeam(d.groups,'#hofTeam',true)}}
   else if(!$('#hofTeam .pc'))$('#hofTeam').innerHTML=`<p class="hof-empty">${!d||!d.hof?'The Hall of Fame is being set up.':d.error?'The Hall of Fame could not load right now.':'Nobody here yet.'}</p>`;
 }catch(_){if(!$('#hofTeam .pc'))$('#hofTeam').innerHTML='<p class="hof-empty">The Hall of Fame could not load right now.</p>'}}
 loadHof();setInterval(()=>{if(!document.hidden)loadHof()},120000);
