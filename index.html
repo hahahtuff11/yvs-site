@@ -966,7 +966,9 @@ async function openMe(){
     else{sv.textContent='Save badges';sv.classList.add('bad');msg('Could not save. Make sure the worker is updated.');setTimeout(()=>sv.classList.remove('bad'),600)}}
 }
 if(location.hash.startsWith('#token=')){T=location.hash.slice(7);localStorage.setItem(K,T);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{const t=document.querySelector('[data-view="staff"]');t&&t.click();openMe()},700)}
-window.YVSAUTH={tok:()=>T,me:()=>ME};
+/* locked: the page only ever hands out a frozen COPY of your account, so typing YVSAUTH.me().owner=true in the console changes nothing.
+   (Real protection is on the worker: it checks your login token on every post, whatever the page shows.) */
+Object.defineProperty(window,'YVSAUTH',{value:Object.freeze({tok:()=>T,me:()=>ME?Object.freeze({...ME}):null}),writable:false,configurable:false});
 paint();
 if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.json();paint()}).catch(()=>{});
 })();
