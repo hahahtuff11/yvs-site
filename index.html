@@ -435,6 +435,92 @@ body.sf-open .sf-desc,body.hf-open .sf-desc{opacity:1;transition-delay:.4s}
 .me-t{transition:transform .2s,background .2s,border-color .2s}.me-t:hover{transform:translateY(-2px)}
 .me-t:has(input:checked){border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.12)}
 @media(prefers-reduced-motion:reduce){.me-top,#meBox,.me-card,.me-card>*{animation:none!important}}
+/* ---- staff card styling: name colour, glow, effects, typewriter, own bio ---- */
+@property --k{syntax:'<number>';inherits:true;initial-value:1}
+@property --kc{syntax:'<number>';inherits:true;initial-value:1}
+.fxn{max-width:100%}
+.fxn.has-c{color:var(--nc)}
+.fxn.has-g{text-shadow:0 0 calc(var(--g)*var(--k)*.1px) var(--gc,#a78bfa),0 0 calc(var(--g)*var(--k)*.26px) var(--gc,#a78bfa),0 0 calc(var(--g)*var(--k)*.5px) color-mix(in srgb,var(--gc,#a78bfa) 50%,transparent)}
+.fx-pulse{animation:fxPulse 2.6s ease-in-out infinite}
+@keyframes fxPulse{0%,100%{--k:1}50%{--k:.22}}
+.fx-shimmer,.fx-rainbow{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.fx-shimmer{background-image:linear-gradient(100deg,var(--nc,#93a4e0) 38%,#fff 50%,var(--nc,#93a4e0) 62%);background-size:260% 100%;animation:fxSheen 3.2s linear infinite}
+@keyframes fxSheen{from{background-position:130% 0}to{background-position:-30% 0}}
+.fx-rainbow{background-image:linear-gradient(90deg,#ff6b9d,#ffb86b,#fff36b,#6bffb0,#6bc5ff,#a78bfa,#ff6b9d);background-size:300% 100%;animation:fxRainbow 6s linear infinite}
+@keyframes fxRainbow{to{background-position:300% 0}}
+.fx-shimmer.has-g,.fx-rainbow.has-g{text-shadow:none;filter:drop-shadow(0 0 calc(var(--g)*.09px) var(--gc,#a78bfa)) drop-shadow(0 0 calc(var(--g)*.22px) var(--gc,#a78bfa))}
+.tw{position:relative;display:block}
+.tw-g{visibility:hidden}
+.tw-l{position:absolute;left:0;top:0;right:0}
+.tw-l.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.14em;background:currentColor;animation:twCaret .8s steps(1) infinite}
+@keyframes twCaret{50%{opacity:0}}
+.pc.fx-card,.fxp.fx-card{border-color:color-mix(in srgb,var(--gc,#a78bfa) 50%,transparent);box-shadow:0 20px 50px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06),0 0 calc(var(--cg)*var(--kc)*.6px) -6px var(--gc,#a78bfa);animation:fxCardGlow 3.6s ease-in-out infinite}
+body.sf-open .pc.fx-card:hover,body.hf-open .pc.fx-card:hover{border-color:color-mix(in srgb,var(--gc,#a78bfa) 70%,transparent);box-shadow:0 28px 60px -20px rgba(0,0,0,.85),0 0 calc(var(--cg)*1px) -6px var(--gc,#a78bfa)}
+@keyframes fxCardGlow{0%,100%{--kc:1}50%{--kc:.5}}
+@media(prefers-reduced-motion:reduce){.fxn,.pc.fx-card,.fxp.fx-card,.tw-l.typing::after,.fx-chip input:checked+span,.pc-nm.bump{animation:none!important}}
+/* edit window: name & bio section */
+.fxs{gap:18px}
+.fx-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fx-hd b{font-size:15px;letter-spacing:.02em}
+.fx-grid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:22px;align-items:start}
+.fx-pvw{position:sticky;top:0;display:grid;gap:10px}
+.fxp{position:relative;overflow:hidden;border-radius:18px;background:rgba(12,16,25,.92);border:1px solid var(--line);box-shadow:0 20px 50px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .3s,box-shadow .3s}
+.fxp .pc-bd{padding-top:48px}
+.fxp .ph{color:var(--mute)}
+.pc-nm.bump{animation:fxBump .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes fxBump{0%{transform:scale(.92);opacity:.35}60%{transform:scale(1.04);opacity:1}100%{transform:none}}
+.fx-ph{text-align:center}
+.fx-ctl{display:grid;gap:20px}
+.fx-f{display:grid;gap:10px}
+.fx-f>span{display:flex;justify-content:space-between;align-items:baseline;font:700 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fx-f>span i{font:600 12px var(--font);font-style:normal;letter-spacing:0;text-transform:none;color:var(--ink);opacity:.85;font-variant-numeric:tabular-nums}
+.fx-f textarea{width:100%;min-height:86px;resize:vertical;padding:12px 14px;border-radius:14px;border:1px solid rgba(205,215,234,.16);background:rgba(168,184,214,.06);color:var(--ink);font:500 14px/1.5 var(--font);transition:border-color .2s,box-shadow .2s,background .2s}
+.fx-f textarea::placeholder{color:var(--mute);opacity:.7}
+.fx-f textarea:focus{outline:0;border-color:#a78bfa;background:rgba(167,139,250,.07);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
+.fx-sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;transition:opacity .3s}
+.fx-sw.dim{opacity:.35}
+.fx-dot,.fx-pick{position:relative;width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;flex:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.5),box-shadow .25s}
+.fx-dot{background:var(--s);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.fx-pick{background:var(--pk,conic-gradient(#f87171,#ffd24a,#7dd3b0,#6bc5ff,#a78bfa,#ff6b9d,#f87171));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);overflow:hidden}
+.fx-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fx-dot:hover,.fx-pick:hover{transform:scale(1.14)}
+.fx-dot:active,.fx-pick:active{transform:scale(.92)}
+.fx-dot.on{transform:scale(1.1);box-shadow:0 0 0 2px #0c1019,0 0 0 4px var(--s)}
+.fx-pick.on{transform:scale(1.1);box-shadow:0 0 0 2px #0c1019,0 0 0 4px var(--pk)}
+.fx-pick.off{opacity:.55}
+.fx-dot:focus-visible,.fx-pick:focus-within{outline:2px solid #a78bfa;outline-offset:3px}
+.fx-x{border:0;background:none;color:var(--mute);font:600 12.5px var(--font);cursor:pointer;padding:6px 8px;border-radius:8px;transition:color .2s,background .2s}
+.fx-x:hover{color:var(--ink);background:rgba(168,184,214,.12)}
+.fx-gc{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fx-rg{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;outline:0;cursor:pointer;background:linear-gradient(90deg,#a78bfa var(--p,0%),rgba(168,184,214,.2) var(--p,0%))}
+.fx-rg::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 4px rgba(167,139,250,.35),0 2px 8px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
+.fx-rg::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 4px rgba(167,139,250,.35),0 2px 8px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
+.fx-rg:active::-webkit-slider-thumb{transform:scale(1.2);box-shadow:0 0 0 8px rgba(167,139,250,.3),0 2px 8px rgba(0,0,0,.5)}
+.fx-rg:active::-moz-range-thumb{transform:scale(1.2);box-shadow:0 0 0 8px rgba(167,139,250,.3),0 2px 8px rgba(0,0,0,.5)}
+.fx-rg:focus-visible{outline:2px solid #a78bfa;outline-offset:6px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fx-chip{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fx-chip input{position:absolute;opacity:0;pointer-events:none}
+.fx-chip span{display:block;padding:8px 15px;border-radius:999px;border:1px solid rgba(205,215,234,.18);background:rgba(168,184,214,.06);font:600 13px var(--font);color:var(--mute);transition:transform .2s,color .2s,background .2s,border-color .2s,box-shadow .25s}
+.fx-chip:hover span{transform:translateY(-2px);color:var(--ink)}
+.fx-chip:active span{transform:scale(.95)}
+.fx-chip input:checked+span{color:#fff;border-color:#a78bfa;background:linear-gradient(160deg,rgba(167,139,250,.32),rgba(167,139,250,.1));box-shadow:0 8px 22px -8px rgba(167,139,250,.6);animation:tPop .45s cubic-bezier(.2,.9,.3,1.3)}
+.fx-chip input:focus-visible+span{outline:2px solid #a78bfa;outline-offset:2px}
+.fx-tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(205,215,234,.12);background:rgba(168,184,214,.045);cursor:pointer;font:600 13.5px var(--font);transition:background .2s,border-color .2s}
+.fx-tg:hover{background:rgba(168,184,214,.09)}
+.fx-tg small{display:block;margin-top:2px;font:500 12px var(--font);color:var(--mute)}
+.fx-tg input{position:absolute;opacity:0;pointer-events:none}
+.fx-sl{flex:none;position:relative;width:42px;height:24px;border-radius:99px;background:rgba(168,184,214,.22);transition:background .25s}
+.fx-sl::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.fx-tg input:checked~.fx-sl{background:#a78bfa}
+.fx-tg input:checked~.fx-sl::after{transform:translateX(18px)}
+.fx-tg input:focus-visible~.fx-sl{outline:2px solid #a78bfa;outline-offset:2px}
+.fx-col{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-20px;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .4s cubic-bezier(.2,.8,.2,1)}
+.fx-col.on{grid-template-rows:1fr;opacity:1;margin-top:0}
+.fx-col>div{overflow:hidden;min-height:0;padding:3px}
+.fx-sp{display:grid;gap:12px}
+.fx-sp .me-b{justify-self:start}
+@media(max-width:700px){.fx-grid{grid-template-columns:1fr}.fx-pvw{position:static}}
 .hof-empty{color:var(--mute);font-size:18px;font-weight:500}
 </style>
 <style>
@@ -812,6 +898,85 @@ const CUSTOM_ROLE={'1513621723902382120':{tag:'Push the Cause',color:'#ffd24a'}}
 var BL={},LAST=[],HOFG=[],HOFJ='',SIGS={};
 /* everyone's other roles: a manager who is also Iconic shows both, on the Staff tab and on the Hall of Fame tab */
 const pidOf=m=>String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
+/* =============== staff card styling: name colour, glow, effects, typewriter, own bio (staff only) =============== */
+const FX_MAXBIO=190,FX_ANIMS=['none','typewriter','pulse','shimmer','rainbow'],FX_HEX=/^#[0-9a-f]{6}$/i,FX_MS=[0,85,55,36,22,12],FX_REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TYPED=new Set();
+const fxStore={get(id){try{return JSON.parse(localStorage.getItem('yvs_fx_'+id)||'null')}catch(_){return null}},set(id,v){try{localStorage.setItem('yvs_fx_'+id,JSON.stringify(v))}catch(_){}}};
+function fxClean(f){f=f&&typeof f==='object'?f:{};const hex=v=>FX_HEX.test(String(v||''))?String(v).toLowerCase():'',n=(v,a,b,d)=>{v=Math.round(Number(v));return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d};
+  return{bio:String(f.bio||'').replace(/\s+/g,' ').trim().slice(0,FX_MAXBIO),color:hex(f.color),glow:n(f.glow,0,100,0),glowColor:hex(f.glowColor),anim:FX_ANIMS.includes(f.anim)?f.anim:'none',bioType:!!f.bioType,speed:n(f.speed,1,5,3),card:!!f.card}}
+const fxUsed=f=>!!(f&&(f.bio||f.color||f.glow||f.glowColor||f.anim!=='none'||f.bioType||f.card));
+const isStaffId=id=>!!id&&LAST.some(g=>g.members.some(x=>pidOf(x)===id));
+function fxOf(m,pid){if(!isStaffId(pid))return null;let raw=m.fx;if(!raw){const a=window.YVSAUTH,me=a&&a.me();if(me&&String(me.id)===pid)raw=fxStore.get(pid)}const f=fxClean(raw);return fxUsed(f)?f:null}
+const fxCol=f=>f.glowColor||f.color||'#a78bfa';
+const fxCardVars=f=>f&&f.card?`--cg:${f.glow||40};--gc:${fxCol(f)}`:'';
+/* pv: 0 = live card, 1 = editor preview (static), 2 = editor preview (play the typing) */
+function twHTML(t,key,sp,delay,pv){if(pv===1||(!pv&&TYPED.has(key)))return esc(t);return `<span class="tw" aria-label="${esc(t)}"><span class="tw-g" aria-hidden="true">${esc(t)}</span><span class="tw-l" aria-hidden="true" data-full="${esc(t)}" data-key="${esc(key)}" data-sp="${sp}" data-delay="${delay|0}"></span></span>`}
+function fxName(name,f,pid,delay,pv){if(!f)return `<b class="pc-dn">${esc(name)}</b>`;
+  const g=f.anim==='pulse'?(f.glow||45):f.glow,st=[f.color&&`--nc:${f.color}`,g&&`--g:${g}`,`--gc:${fxCol(f)}`].filter(Boolean).join(';');
+  return `<b class="pc-dn fxn fx-${f.anim}${f.color?' has-c':''}${g?' has-g':''}" style="${st}">${f.anim==='typewriter'?twHTML(name,pid+':n:'+name,f.speed,delay,pv):esc(name)}</b>`}
+function fxBio(t,f,pid,delay,pv){return `<div class="pc-box"><h4>About me</h4><p>${f&&f.bioType?twHTML(t,pid+':b:'+t,f.speed,delay+250,pv):esc(t)}</p></div>`}
+function fxType(el){if(el.dataset.run)return;el.dataset.run='1';const ch=Array.from(el.dataset.full||''),ms=FX_MS[+el.dataset.sp||3];if(!ch.length)return;
+  el.classList.add('typing');let i=0;
+  const tick=()=>{if(!el.isConnected)return;el.textContent=ch.slice(0,++i).join('');if(i<ch.length)setTimeout(tick,ms*(.6+Math.random()*.8));else{TYPED.add(el.dataset.key);setTimeout(()=>el.classList.remove('typing'),1500)}};
+  setTimeout(tick,200)}
+const fxIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fxIO.unobserve(e.target);const l=e.target.querySelector('.tw-l');if(l)setTimeout(()=>fxType(l),+l.dataset.delay||0)}),{threshold:.2}):null;
+function fxScan(root){(root||document).querySelectorAll('.tw-l:not([data-run])').forEach(el=>{if(FX_REDUCE){el.textContent=el.dataset.full;el.dataset.run='1';TYPED.add(el.dataset.key);return}fxIO?fxIO.observe(el.parentNode):fxType(el)})}
+let fxRe;addEventListener('yvs-me',()=>{clearTimeout(fxRe);fxRe=setTimeout(()=>{if(LAST.length)renderTeam(LAST,'#team',false,true);if(HOFG.length)renderTeam(HOFG,'#hofTeam',true,true)},80)});
+
+function fxEditorHTML(){
+  const SW=['#ffffff','#a78bfa','#7dd3b0','#ff6b9d','#ffd24a','#6bc5ff','#ff8a5c','#f87171'],AN=[['none','None'],['typewriter','Typewriter'],['pulse','Pulse'],['shimmer','Shimmer'],['rainbow','Rainbow']];
+  return `<div class="me-sec fxs">
+  <div class="fx-hd"><div><b>Name &amp; bio</b><p class="me-s">Make your card yours. Only staff can do this, and everyone sees it on the Staff tab.</p></div><button type="button" class="fx-x" id="fxReset">Reset all</button></div>
+  <div class="fx-grid">
+    <div class="fx-pvw"><div class="fxp" id="fxPv"></div><p class="me-s fx-ph">Live preview</p></div>
+    <div class="fx-ctl">
+      <div class="fx-f"><span>Your bio <i id="fxCnt"></i></span><textarea id="fxBio" maxlength="${FX_MAXBIO}" rows="3" placeholder="Write something about you..." aria-label="Your bio"></textarea></div>
+      <div class="fx-f"><span>Name colour</span><div class="fx-sw" id="fxSw">${SW.map(c=>`<button type="button" class="fx-dot" data-c="${c}" style="--s:${c}" aria-label="Colour ${c}"></button>`).join('')}<label class="fx-pick" title="Custom colour"><input type="color" id="fxCol" value="#ffffff" aria-label="Custom name colour"></label><button type="button" class="fx-x" id="fxColX">Default</button></div></div>
+      <div class="fx-f"><span>Glow <i id="fxGv"></i></span><input class="fx-rg" id="fxGl" type="range" min="0" max="100" step="1" aria-label="Glow amount"><div class="fx-gc"><label class="fx-chip"><input type="checkbox" id="fxGm"><span>Match name colour</span></label><label class="fx-pick" id="fxGcW" title="Glow colour"><input type="color" id="fxGc" value="#a78bfa" aria-label="Glow colour"></label></div></div>
+      <div class="fx-f"><span>Name effect</span><div class="fx-chips">${AN.map(([v,l])=>`<label class="fx-chip"><input type="radio" name="fxan" value="${v}"><span>${l}</span></label>`).join('')}</div></div>
+      <label class="fx-tg"><div>Typewriter bio<small>Your bio types itself out when people open the Staff tab.</small></div><input type="checkbox" id="fxBt"><span class="fx-sl"></span></label>
+      <label class="fx-tg"><div>Glow the whole card<small>A soft breathing glow around your card, using the glow amount.</small></div><input type="checkbox" id="fxCd"><span class="fx-sl"></span></label>
+      <div class="fx-col" id="fxSpW"><div><div class="fx-sp"><div class="fx-f"><span>Typing speed <i id="fxSv"></i></span><input class="fx-rg" id="fxSp" type="range" min="1" max="5" step="1" aria-label="Typing speed"></div><button type="button" class="me-b" id="fxPlay">&#9654; Replay</button></div></div></div>
+    </div>
+  </div></div>`}
+function fxWire(box,m,f0){
+  const S=box.querySelector('.fxs'),q=s=>S.querySelector(s),qa=s=>[...S.querySelectorAll(s)];
+  const f={...f0},base=m.bio||(BASE.get(String(m.user||'').toLowerCase())||{}).bio||'',bn=m.customBanner||m.banner||'',SPD=['','Slow','Relaxed','Normal','Quick','Fast'],SWS=qa('.fx-dot').map(b=>b.dataset.c);
+  let pv=1,uid=0;
+  const draw=bump=>{const nm=m.name||'Your name',t=f.bio.trim()||base,el=q('#fxPv'),k='pv'+(++uid);
+    el.className='fxp'+(f.card?' fx-card':'');el.setAttribute('style',fxCardVars(f));
+    el.innerHTML=`<div class="pc-bn"${/^#[0-9a-f]{3,8}$/i.test(m.accent||'')?` style="--c:${m.accent}"`:''}>${bn?pic(bn):''}</div><div class="pc-av ini"><span>${esc((String(nm).match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase())}</span>${m.avatar?pic(m.avatar):''}</div><div class="pc-bd"><div class="pc-nm${bump?' bump':''}">${fxName(nm,f,k,0,pv)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span></div>${t?fxBio(t,f,k,0,pv):'<div class="pc-box"><h4>About me</h4><p class="ph">Your bio shows up here.</p></div>'}</div>`;
+    if(pv===2)fxScan(el)};
+  const ui=()=>{const ta=q('#fxBio');if(document.activeElement!==ta)ta.value=f.bio;q('#fxCnt').textContent=ta.value.length+'/'+FX_MAXBIO;
+    qa('.fx-dot').forEach(b=>b.classList.toggle('on',b.dataset.c===f.color));
+    const cust=!!f.color&&!SWS.includes(f.color),pk=q('.fx-pick');pk.classList.toggle('on',cust);pk.style.setProperty('--pk',cust?f.color:'');q('#fxCol').value=f.color||'#ffffff';
+    q('#fxGl').value=f.glow;q('#fxGl').style.setProperty('--p',f.glow+'%');q('#fxGv').textContent=f.glow?f.glow+'%':'Off';
+    const gw=q('#fxGcW');q('#fxGm').checked=!f.glowColor;q('#fxGc').value=f.glowColor||f.color||'#a78bfa';gw.classList.toggle('off',!f.glowColor);gw.classList.toggle('on',!!f.glowColor);gw.style.setProperty('--pk',f.glowColor||'');
+    qa('input[name=fxan]').forEach(r=>r.checked=r.value===f.anim);
+    q('#fxBt').checked=f.bioType;q('#fxCd').checked=f.card;
+    q('#fxSp').value=f.speed;q('#fxSp').style.setProperty('--p',(f.speed-1)*25+'%');q('#fxSv').textContent=SPD[f.speed];
+    const on=f.anim==='typewriter'||f.bioType,w=q('#fxSpW');w.classList.toggle('on',on);w.inert=!on;
+    q('#fxSw').classList.toggle('dim',f.anim==='rainbow')};
+  const set=(p,bump)=>{pv=1;Object.assign(f,p);ui();draw(bump)};
+  S.addEventListener('input',e=>{const t=e.target;
+    if(t.id==='fxBio')set({bio:t.value.slice(0,FX_MAXBIO)});
+    else if(t.id==='fxCol')set({color:t.value});
+    else if(t.id==='fxGl')set({glow:+t.value});
+    else if(t.id==='fxGc')set({glowColor:t.value});
+    else if(t.id==='fxSp')set({speed:+t.value})});
+  S.addEventListener('change',e=>{const t=e.target;
+    if(t.name==='fxan')set({anim:t.value},true);
+    else if(t.id==='fxGm')set({glowColor:t.checked?'':q('#fxGc').value});
+    else if(t.id==='fxBt')set({bioType:t.checked});
+    else if(t.id==='fxCd')set({card:t.checked})});
+  S.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('fx-dot'))set({color:b.dataset.c});
+    else if(b.id==='fxColX')set({color:''});
+    else if(b.id==='fxPlay'){pv=2;draw()}
+    else if(b.id==='fxReset')set(fxClean({}),true)});
+  ui();draw();
+  return{get:()=>fxClean(f)}}
+
 
 /* ---- Lanyard: live Discord profile data (status, badges, guild tag) for staff + hall of fame. Anyone not in the Lanyard server falls back to the worker. ---- */
 const LAN={};
@@ -876,17 +1041,18 @@ function renderTeam(groups,sel,hof,quiet){if(hof)HOFG=groups;else LAST=groups;
       const pid=String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
       const priv=!!(m.private||bs.private||PRIVATE.includes(pid)||PRIVATE.includes(String(m.user||'')));
       const bl0=priv?[]:oneNitro(extraPick(m,extraById(m,forceNitro(m,boostNitro(HAND[m.user]?withLive(handList(m.user),m,bs):badgeList(m,bs))))));BL[pid]=bl0;const bl=bl0.filter(b=>!(m.hide||[]).includes(b.n));
-      const bioT=m.bio||bs.bio;
-      const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:bioT?`<div class="pc-box"><h4>About me</h4><p>${esc(bioT)}</p></div>`:'';
-      return `<article class="pc" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)}">
+      const bioT=m.bio||bs.bio,fx=priv?null:fxOf(m,pid),fxd=Math.min(n,6)*70+450;
+      const bio=priv?`<div class="pc-box pv"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private profile</p></div>`:(fx&&fx.bio)||bioT?fxBio((fx&&fx.bio)||bioT,fx,pid,fxd):'';
+      return `<article class="pc${fx&&fx.card?' fx-card':''}" data-user="${esc(m.user||'')}" data-id="${esc(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'')}" style="--d:${Math.min(n++,14)};${fxCardVars(fx)}">
         ${hof&&isTop()?`<button class="pc-rm" type="button" data-hrm="${esc(pid)}" title="Remove from Hall of Fame" aria-label="Remove from Hall of Fame">\u00d7</button>`:''}${isOwn()&&g.role!=='Owners'?`<button class="pc-rm pc-bd2" type="button" data-bd="${esc(pid)}" data-ob="${esc((m.obadges||[]).join(','))}" title="Badges" aria-label="Edit badges">\u2726</button>`:''}
         <div class="pc-bn" style="${m.accent?`--c:${esc(m.accent)}`:''}">${m.customBanner?pic(m.customBanner):m.banner?pic(m.banner):''}</div>
         ${av}${dot}</div>
         <div class="pc-bd">
-          <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user,m.guildTag,pid)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
+          <div class="pc-nm">${fxName(m.name,fx,pid,fxd)}${priv?'':tagEl(m.user,m.guildTag,pid)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
           <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span>${CUSTOM_ROLE[pid]?`<span class="pc-rl crown" style="--c:${esc(CUSTOM_ROLE[pid].color)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/><rect x="5" y="20" width="14" height="2" rx="1" fill="currentColor"/></svg>${esc(CUSTOM_ROLE[pid].tag)}</span>`:''}${(ROLEX.get(pid)||[]).map(x=>`<span class="pc-rl${x.own?' own':''}" style="--c:${esc(x.color)}">${esc(x.tag)}</span>`).join('')}</div>
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
+  fxScan($(sel||'#team'));
   if(!quiet){const mine=JSON.stringify([...roleMap(groups)]),k=hof?'h':'s';
     if(SIGS[k]!==mine){SIGS[k]=mine;const other=hof?LAST:HOFG;if(other&&other.length)renderTeam(other,hof?'#team':'#hofTeam',!hof,true)}}
 }
@@ -951,19 +1117,20 @@ async function openMe(){
   if(!me.staff){box.innerHTML=`<div class="me-card" role="dialog" aria-label="Your account"><h3>${esc(me.name||'Your account')}</h3><p class="me-s">User</p><p class="me-s">Only staff can customise their profile.</p><div class="me-row"><button class="me-b" id="meOut">Log out</button><button class="me-b" id="meX">Close</button></div></div>`;box.hidden=false;box.onclick=e=>{if(e.target===box)box.hidden=true};$('#meX').onclick=()=>box.hidden=true;$('#meOut').onclick=()=>{logout()};return}
   const pick=new Set(me.pick||[]),list=(BL[me.id]||[]).filter(b=>!b.pk),m=LAST.flatMap(g=>g.members).find(x=>String(x.id)===me.id)||{},hide=new Set(me.hide);
   const tile=(v,nm,img,on,sub)=>`<label class="me-tile"><input type="checkbox" value="${esc(v)}"${on?' checked':''}><span class="ti">${img?`<img alt="" src="${img}">`:''}<em>${esc(nm)}</em>${sub?`<small>${esc(sub)}</small>`:''}<span class="ck"></span></span></label>`;
-  const bnUrl=m.customBanner||m.banner||'',shown=[...new Set(list.map(b=>b.n))];
+  const fx0=fxClean(m.fx||fxStore.get(me.id)||{}),bnUrl=m.customBanner||m.banner||'',shown=[...new Set(list.map(b=>b.n))];
   box.innerHTML=`<div class="me-card me-big" role="dialog" aria-label="Edit your card">
   <div class="me-head"><div><h3>${esc(m.name||'Your card')}</h3><p class="me-s">Only you can change your own card.</p></div><button class="me-x" id="meX" type="button" aria-label="Close">\u00d7</button></div>
   <div class="me-two">
     <div class="me-box"><div class="me-pv av">${m.avatar?`<img alt="" src="${esc(m.avatar)}">`:''}</div><b>Picture</b><div class="me-row"><label class="me-b">Upload<input type="file" accept="image/*" hidden data-k="avatar"></label><button class="me-b" data-r="avatar">Reset</button></div></div>
     <div class="me-box"><div class="me-pv bn">${bnUrl?`<img alt="" src="${esc(bnUrl)}">`:''}</div><b>Background</b><div class="me-row"><label class="me-b">Upload<input type="file" accept="image/*" hidden data-k="banner"></label><button class="me-b" data-r="banner">Reset</button></div></div>
   </div>
+  ${fxEditorHTML()}
   <div class="me-sec"><b>Your badges right now</b><div class="me-prev" id="mePrev"></div></div>
   <div class="me-sec"><b>Badges to show</b><p class="me-s">Untick one to hide it from your card.</p><div class="me-bg me-tiles">${shown.map(n=>tile(n,n,(list.find(x=>x.n===n)||{}).img,!hide.has(n))).join('')||'<span class="me-s">No badges to show.</span>'}</div></div>
   <div class="me-sec"><b>Add badges</b><p class="me-s">Tick any badge you have on Discord and it shows on your card.</p>${CATG.map(([g,ks])=>`<p class="me-gt">${esc(g)}</p><div class="me-bg pk-bg me-tiles">${ks.map(k=>tile(k,CAT[k][0].split(': ')[1]||CAT[k][0],CAT[k][1],pick.has(k),CAT[k][2]||'')).join('')}</div>`).join('')}</div>
-  <div class="me-foot"><p class="me-s" id="meMsg"></p><div class="me-row"><button class="me-b" id="meOut" type="button">Log out</button><button class="me-b go" id="meSave" type="button">Save badges</button></div></div></div>`;
+  <div class="me-foot"><p class="me-s" id="meMsg"></p><div class="me-row"><button class="me-b" id="meOut" type="button">Log out</button><button class="me-b go" id="meSave" type="button">Save changes</button></div></div></div>`;
   const drawPrev=nw=>{const pv=$('#mePrev');if(!pv)return;const on=[...box.querySelectorAll('.me-tile input:checked')];pv.innerHTML=on.map(i=>{const im=i.parentNode.querySelector('img');return im?`<span class="pv-b${i.value===nw?' in':''}" title="${esc(i.parentNode.querySelector('em').textContent)}"><img alt="" src="${im.src}"></span>`:''}).join('')||'<span class="me-s">Nothing ticked yet.</span>'};
-  nitroRule(box);drawPrev();
+  nitroRule(box);drawPrev();const FXS=fxWire(box,m,fx0);
   box.onchange=e=>{const t=e.target;if(t.type!=='checkbox')return;const l=t.closest('.me-tile');if(l){l.classList.remove('pop');void l.offsetWidth;if(t.checked)l.classList.add('pop')}drawPrev(t.checked?t.value:null)};
   box.hidden=false;
   const msg=t=>$('#meMsg').textContent=t;
@@ -975,9 +1142,10 @@ async function openMe(){
   $('#meSave').onclick=async()=>{const sv=$('#meSave');sv.classList.remove('ok','bad');sv.classList.add('busy');sv.textContent='Saving...';
     const h=[...box.querySelectorAll('.me-bg:not(.pk-bg) input:not(:checked)')].map(i=>i.value),pk=[...box.querySelectorAll('.pk-bg input:checked')].map(i=>i.value);
     let r;try{r=await api('/me',{method:'POST',body:JSON.stringify({hide:h,pick:pk})})}catch(_){r={ok:false}}
+    const fxv=FXS.get();let fr={ok:false};fxStore.set(me.id,fxv);try{fr=await api('/me/fx',{method:'POST',body:JSON.stringify({fx:fxv})})}catch(_){}
     sv.classList.remove('busy');
-    if(r.ok){sv.classList.add('ok');sv.textContent='\u2713 Saved';msg('Saved. Your card is updated.');reload();setTimeout(()=>{sv.classList.remove('ok');sv.textContent='Save badges'},2000)}
-    else{sv.textContent='Save badges';sv.classList.add('bad');msg('Could not save. Make sure the worker is updated.');setTimeout(()=>sv.classList.remove('bad'),600)}}
+    if(r.ok){sv.classList.add('ok');sv.textContent='\u2713 Saved';msg(fr.ok?'Saved. Your card is updated.':'Badges saved. Your style is saved on this device until the staff worker supports /me/fx.');reload();setTimeout(()=>{sv.classList.remove('ok');sv.textContent='Save changes'},2000)}
+    else{sv.textContent='Save changes';sv.classList.add('bad');msg('Could not save. Make sure the worker is updated.');setTimeout(()=>sv.classList.remove('bad'),600)}}
 }
 if(location.hash.startsWith('#token=')){T=location.hash.slice(7);localStorage.setItem(K,T);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{const t=document.querySelector('[data-view="staff"]');t&&t.click();openMe()},700)}
 /* locked: the page only ever hands out a frozen COPY of your account, so typing YVSAUTH.me().owner=true in the console changes nothing.
