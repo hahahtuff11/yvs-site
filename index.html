@@ -870,7 +870,7 @@ function renderTeam(groups,sel,hof,quiet){if(hof)HOFG=groups;else LAST=groups;
         ${av}${dot}</div>
         <div class="pc-bd">
           <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user,m.guildTag,pid)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
-          <div class="pc-rls">${CUSTOM_ROLE[pid]?`<span class="pc-rl crown" style="--c:${esc(CUSTOM_ROLE[pid].color)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/><rect x="5" y="20" width="14" height="2" rx="1" fill="currentColor"/></svg>${esc(CUSTOM_ROLE[pid].tag)}</span>`:`<span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span>`}${(ROLEX.get(pid)||[]).map(x=>`<span class="pc-rl${x.own?' own':''}" style="--c:${esc(x.color)}">${esc(x.tag)}</span>`).join('')}</div>
+          <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span>${CUSTOM_ROLE[pid]?`<span class="pc-rl crown" style="--c:${esc(CUSTOM_ROLE[pid].color)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/><rect x="5" y="20" width="14" height="2" rx="1" fill="currentColor"/></svg>${esc(CUSTOM_ROLE[pid].tag)}</span>`:''}${(ROLEX.get(pid)||[]).map(x=>`<span class="pc-rl${x.own?' own':''}" style="--c:${esc(x.color)}">${esc(x.tag)}</span>`).join('')}</div>
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
   if(!quiet){const mine=JSON.stringify([...roleMap(groups)]),k=hof?'h':'s';
