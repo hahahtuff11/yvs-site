@@ -847,6 +847,20 @@ function lanConnect(){
   ws.onerror=()=>{try{ws.close()}catch(_){}}}
 function roleMap(src){const r=new Map();for(const g of src||[])for(const x of g.members){const id=pidOf(x);if(!id)continue;
   const own=g.role==='Owners';if(!r.has(id))r.set(id,[]);r.get(id).push({tag:g.tag||g.role.replace(/s$/,''),color:own?'#000000':(g.color||'#9bb4e6'),own})}return r}
+/* if the worker could not look some people up (Discord busy / rate limited), fill them in from the hand-written TEAM list so the page is never half empty */
+function fixTeam(d){
+  const gs=(d.groups||[]).map(g=>({...g,members:[...g.members]})),miss=new Set((d.live&&d.live.notFound)||[]);
+  if(!miss.size)return gs;
+  const have=g=>new Set(g.members.map(pidOf));
+  const out=[];
+  for(const t of TEAM){
+    let g=gs.find(x=>x.role===t.role);
+    if(!g){g={role:t.role,tag:t.tag,color:t.color,members:[]}}
+    const h=have(g);
+    for(const m of t.members){const id=pidOf(m);if(id&&miss.has(id)&&!h.has(id))g.members.push(m)}
+    if(g.members.length)out.push(g)}
+  for(const g of gs)if(!out.includes(g)&&!TEAM.some(t=>t.role===g.role))out.push(g);
+  return out}
 function renderTeam(groups,sel,hof,quiet){if(hof)HOFG=groups;else LAST=groups;
   groups=lanGroups(groups);setTimeout(lanConnect,0);
   const ROLEX=roleMap(hof?LAST:HOFG);
@@ -894,7 +908,7 @@ if(fine)for(const T of [$('#team'),$('#hofTeam')]){
   T.addEventListener('pointermove',e=>{const c=e.target.closest('.pc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--rx',(.5-y)*7+'deg');c.style.setProperty('--ry',(x-.5)*7+'deg')});
 }
-if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.groups&&d.groups.length)renderTeam(d.groups)}).catch(()=>{});
+if(STAFF_API)fetch(STAFF_API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.groups&&d.groups.length)renderTeam(fixTeam(d))}).catch(()=>{});
 
 /* hall of fame: the worker reads the Discord roles (Iconic, Hall of Fame, Recognised, Known) and sends people already grouped */
 async function loadHof(){try{
@@ -909,7 +923,7 @@ loadHof();setInterval(()=>{if(!document.hidden)loadHof()},120000);
 const K='yvs_t';let T=localStorage.getItem(K)||'';
 const btn=$('#meBtn'),box=document.getElementById('meBox')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'meBox',hidden:true})),LOGIN=STAFF_API+'/auth/login?site=1';
 const api=(p,o={})=>fetch(STAFF_API+p,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T}});
-const reload=async()=>{try{renderTeam((await(await fetch(STAFF_API,{cache:'no-store'})).json()).groups)}catch(_){}};
+const reload=async()=>{try{renderTeam(fixTeam(await(await fetch(STAFF_API,{cache:'no-store'})).json()))}catch(_){}};
 const shrink=(f,w,h,q)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),s=Math.max(w/i.width,h/i.height);x.drawImage(i,(w-i.width*s)/2,(h-i.height*s)/2,i.width*s,i.height*s);URL.revokeObjectURL(u);let d=c.toDataURL('image/jpeg',q);while(d.length>115000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length>115000?no():ok(d)};i.onerror=no;i.src=u});
 let ME=null;
 const menu=document.createElement('div');menu.id='meMenu';menu.hidden=true;document.body.appendChild(menu);
@@ -1049,7 +1063,7 @@ if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.jso
 /* =============== owners: add / remove people on the Staff and Hall of Fame tabs =============== */
 (()=>{
   const hdr=()=>({'Content-Type':'application/json',Authorization:'Bearer '+window.YVSAUTH.tok()});
-  const refresh=async kind=>{if(kind==='staff'){try{renderTeam((await(await fetch(STAFF_API,{cache:'no-store'})).json()).groups)}catch(_){}}else{HOFJ='';loadHof()}};
+  const refresh=async kind=>{if(kind==='staff'){try{renderTeam(fixTeam(await(await fetch(STAFF_API,{cache:'no-store'})).json()))}catch(_){}}else{HOFJ='';loadHof()}};
   const bpImg=k=>{const b=BADGES[k];if(b)return b.img||(b.h?'https://cdn.discordapp.com/badge-icons/'+b.h+'.png':'');const c=CAT[k];return c?c[1]:''};
   const bpAlt=k=>{const b=BADGES[k];return b&&!b.img&&b.h?IMG_PROXY+'/badge-icons/'+b.h+'.png':''};
   /* last resort so a tile is never empty: a small badge with the initials */
@@ -1085,7 +1099,7 @@ if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.jso
   const row=(m,role,i)=>{const id=pidOf(m);return `<div class="mg-row${id===flashId?' new':''}" data-id="${esc(id)}" style="--i:${i}"><div class="mg-av"><span>${esc(ini(m.name))}</span>${m.avatar?`<img alt="" src="${esc(m.avatar)}" onerror="this.remove()">`:''}</div><div class="mg-who"><b>${esc(m.name||m.user||id)}</b><span>@${esc(m.user||id)}</span></div>${seg(role,'data-mv')}<button class="mg-rm" type="button" data-rm title="Remove from staff" aria-label="Remove from staff">\u00d7</button></div>`};
   function draw(){if(!ov)return;ov.querySelector('.mg-list').innerHTML=ROLES.map(([r,s,c])=>{const g=(LAST||[]).find(x=>x.role===r),ms=g?g.members:[];
     return `<div class="mg-sec" style="--c:${c}"><h4>${esc(r)} <em>${ms.length}</em></h4>${ms.length?ms.map((m,i)=>row(m,r,i)).join(''):'<p class="mg-none">Nobody here yet.</p>'}</div>`}).join('');flashId=''}
-  const reload=async()=>{try{const d=await(await fetch(STAFF_API,{cache:'no-store'})).json();if(d&&d.groups)renderTeam(d.groups)}catch(_){}draw()};
+  const reload=async()=>{try{const d=await(await fetch(STAFF_API,{cache:'no-store'})).json();if(d&&d.groups)renderTeam(fixTeam(d))}catch(_){}draw()};
   const msg=(t,ok)=>{const m=ov&&ov.querySelector('.mg-msg');if(m){m.className='mg-msg '+(ok?'ok':'bad');m.textContent=t}};
   const close=()=>{if(!ov)return;const o=ov;ov=null;o.classList.add('out');setTimeout(()=>o.remove(),200);document.removeEventListener('keydown',esc_)};
   const esc_=e=>{if(e.key==='Escape')close()};
