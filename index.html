@@ -278,6 +278,12 @@ body.sf-open .sf-head,body.sf-open .sf-title,body.bo-open .sf-head,body.hf-open 
 .sf-grp.own .pc-rl{padding-left:10px}
 .pc-rl.own{background:#000;color:#fff;border-color:rgba(255,255,255,.16);padding-left:10px}
 .pc-rl.own::before{display:none}
+.pc-rl.crown{position:relative;overflow:hidden;padding:4px 11px 4px 8px;color:#3b2a00;background:linear-gradient(135deg,#ffe58a,#ffc93c);border-color:rgba(255,222,110,.7);box-shadow:0 0 16px rgba(255,205,70,.38)}
+.pc-rl.crown::before{display:none}
+.pc-rl.crown svg{width:14px;height:14px;flex:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.4))}
+.pc-rl.crown::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%);animation:crownShine 3.6s ease-in-out infinite}
+@keyframes crownShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.pc-rl.crown::after{animation:none}}
 .pc-bn{overflow:hidden}
 .pc-bn img,.pc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-av img{border-radius:50%}
@@ -430,6 +436,47 @@ body.sf-open .sf-desc,body.hf-open .sf-desc{opacity:1;transition-delay:.4s}
 .me-t:has(input:checked){border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.12)}
 @media(prefers-reduced-motion:reduce){.me-top,#meBox,.me-card,.me-card>*{animation:none!important}}
 .hof-empty{color:var(--mute);font-size:18px;font-weight:500}
+</style>
+<style>
+/* ---- manage staff (top owner) ---- */
+.mg-bar{display:flex;justify-content:center;margin:0 0 30px}
+.mg-open{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;border:1px solid rgba(167,139,250,.4);background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(125,211,176,.1));color:#eef2fa;font:700 14px/1 inherit;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s,border-color .25s}
+.mg-open:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(167,139,250,.28);border-color:rgba(167,139,250,.75)}
+.mg-open svg{width:17px;height:17px;transition:transform .4s}.mg-open:hover svg{transform:rotate(90deg)}
+.mg-ov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(4,6,12,.66);backdrop-filter:blur(8px);animation:mgFade .25s ease both}
+.mg-ov.out{animation:mgFadeOut .2s ease both}.mg-ov.out .mg-card{animation:mgCardOut .2s ease both}
+.mg-card{width:min(640px,100%);max-height:90vh;display:flex;flex-direction:column;border-radius:22px;background:#0c1019;border:1px solid rgba(205,215,234,.16);box-shadow:0 40px 100px rgba(0,0,0,.65);overflow:hidden;animation:mgCard .4s cubic-bezier(.2,.9,.3,1.15) both}
+.mg-head{display:flex;justify-content:space-between;gap:14px;padding:22px 24px 14px}
+.mg-head h3{font-size:22px;font-weight:800;margin:0}.mg-head p{margin:4px 0 0;font-size:13px;color:#8b97b0}
+.mg-x{align-self:flex-start;width:34px;height:34px;border-radius:10px;border:0;background:rgba(205,215,234,.08);color:#cdd7ea;font-size:20px;cursor:pointer;transition:background .2s,transform .25s}.mg-x:hover{background:rgba(205,215,234,.18);transform:rotate(90deg)}
+.mg-add{margin:0 24px 8px;padding:14px;border-radius:16px;background:rgba(205,215,234,.05);border:1px solid rgba(205,215,234,.1);display:grid;gap:12px}
+.mg-add label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b97b0}
+.mg-line{display:flex;gap:10px;flex-wrap:wrap}
+.mg-in{flex:1 1 200px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(205,215,234,.16);background:#07090e;color:#eef2fa;font:600 14px inherit;outline:0;transition:border-color .2s,box-shadow .2s}
+.mg-in:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.2)}
+.mg-seg{display:inline-flex;padding:3px;border-radius:999px;background:#07090e;border:1px solid rgba(205,215,234,.12);gap:2px}
+.mg-seg button{padding:7px 12px;border-radius:999px;border:0;background:none;color:#8b97b0;font:700 12px inherit;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.mg-seg button:hover{color:#eef2fa}.mg-seg button.on{background:var(--c,#a78bfa);color:#0b0d14}
+.mg-go{padding:11px 20px;border-radius:12px;border:0;background:#a78bfa;color:#0b0d14;font:800 14px inherit;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}.mg-go:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(167,139,250,.4)}.mg-go:disabled{opacity:.5;cursor:wait}
+.mg-msg{min-height:18px;font-size:13px;font-weight:600;transition:opacity .25s}.mg-msg.ok{color:#7dd3b0}.mg-msg.bad{color:#ff8a8a}
+.mg-list{overflow:auto;padding:6px 24px 24px;display:grid;gap:18px}
+.mg-sec h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;gap:8px}
+.mg-sec h4 em{font-style:normal;padding:1px 8px;border-radius:999px;background:rgba(205,215,234,.08);color:#cdd7ea;letter-spacing:0}
+.mg-none{margin:0;font-size:13px;color:#6f7b94;padding:6px 2px}
+.mg-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px;border:1px solid transparent;transition:background .2s,border-color .2s;animation:mgRow .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*35ms)}
+.mg-row:hover{background:rgba(205,215,234,.05);border-color:rgba(205,215,234,.1)}
+.mg-row.new{animation:mgNew 1.2s ease both}.mg-row.gone{animation:mgGone .3s ease forwards;pointer-events:none}
+.mg-av{position:relative;width:38px;height:38px;border-radius:50%;flex:none;background:#1a2130;display:grid;place-items:center;font-weight:800;overflow:hidden}
+.mg-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mg-who{flex:1;min-width:0;display:grid;line-height:1.25}.mg-who b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg-who span{font-size:12px;color:#7f8ba4}
+.mg-rm{width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,100,100,.1);color:#ff8a8a;font-size:18px;cursor:pointer;flex:none;transition:background .2s,transform .2s}.mg-rm:hover{background:rgba(255,100,100,.25);transform:scale(1.08)}
+@media(max-width:560px){.mg-row{flex-wrap:wrap}.mg-seg{order:3;width:100%}.mg-seg button{flex:1}}
+@keyframes mgFade{from{opacity:0}}@keyframes mgFadeOut{to{opacity:0}}
+@keyframes mgCard{from{opacity:0;transform:translateY(26px) scale(.95)}}@keyframes mgCardOut{to{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes mgRow{from{opacity:0;transform:translateX(-14px)}}
+@keyframes mgNew{0%{background:rgba(125,211,176,.35);transform:scale(.97)}40%{transform:scale(1)}100%{background:transparent}}
+@keyframes mgGone{to{opacity:0;transform:translateX(30px);height:0;padding:0;margin:0}}
+@media(prefers-reduced-motion:reduce){.mg-ov,.mg-card,.mg-row,.mg-open,.mg-x{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -617,7 +664,8 @@ const TEAM=[
   {role:"Managers",tag:"Manager",color:"#9bb4e6",members:[
     {"name": "! Legacyofhorror", "user": "legacyofhorrorr", "avatar": "https://cdn.discordapp.com/avatars/879014226952327239/13e2e15678b7daade9149526ec1e1e73.png?size=256", "banner": "", "accent": "#3e42e6", "bio": ""},
     {"name": "CureW", "user": "dislovin", "avatar": "https://cdn.discordapp.com/avatars/1233981253473013814/374fc4865eba50aa668655c864cbf433.png?size=256", "banner": "https://cdn.discordapp.com/banners/1233981253473013814/8e287cf3439bd54c49bef55b776e73e7.png?size=600", "accent": "", "bio": ""},
-    {"name": "ja", "user": "afjfsjhna", "avatar": "https://cdn.discordapp.com/avatars/1513621723902382120/e9c102fd3a7e2144571b817b99536a05.png?size=256", "banner": "", "accent": "", "bio": ""}
+    {"name": "ja", "user": "afjfsjhna", "avatar": "https://cdn.discordapp.com/avatars/1513621723902382120/e9c102fd3a7e2144571b817b99536a05.png?size=256", "banner": "", "accent": "", "bio": ""},
+    {"name": "Top Boss alex", "user": "r4qc", "avatar": "https://cdn.discordapp.com/avatars/1247758032352579628/d305543d9132f4f94211bce243e42183.png?size=256", "banner": "https://cdn.discordapp.com/banners/1247758032352579628/a66473b93a89e418d756c1fef463e19a.png?size=600", "accent": "", "bio": ""}
   ]},
   {role:"Staff Managers",tag:"Staff Manager",color:"#a78bfa",members:[
     {"name": "havelion", "user": "havelion", "avatar": "https://cdn.discordapp.com/avatars/1431498742691004598/58ed047bef6b08b3aa8b31a98efd6b95.png?size=256", "banner": "", "accent": "#ffffff", "bio": ""}
@@ -629,8 +677,7 @@ const TEAM=[
     {"name": "K", "user": "7zss", "avatar": "https://cdn.discordapp.com/avatars/670699674755268618/1fe62506fd31cf6a8e28b02471a9b17f.png?size=256", "banner": "", "accent": "#000000", "bio": ""},
     {"name": "Sin", "user": "0zgb", "avatar": "https://cdn.discordapp.com/avatars/1024760005825662997/01a766c8d5b61a2720a4fec61e6cae2d.png?size=256", "banner": "", "accent": "#000000", "bio": ""},
     {"name": "𝑭lori || hav and flame glazer", "user": "hfloriv", "avatar": "https://cdn.discordapp.com/avatars/1312830004404551876/6538e48ba7693114b9aa3db9afbec2c2.png?size=256", "banner": "https://cdn.discordapp.com/banners/1312830004404551876/0f5a481006e0fdb77597274e5ce5a7dd.png?size=600", "accent": "#ffffff", "bio": ""},
-    {"name": "Possibly Dex", "user": "01110101101", "avatar": "https://cdn.discordapp.com/avatars/1521011458433875988/4249aced7ae379b82912b06e2917e4a6.png?size=256", "banner": "https://cdn.discordapp.com/banners/1521011458433875988/d5604c76d06eaf0d58f8d946f19bf42f.png?size=600", "accent": "#000000", "bio": ""},
-    {"name": "Top Boss alex", "user": "r4qc", "avatar": "https://cdn.discordapp.com/avatars/1247758032352579628/d305543d9132f4f94211bce243e42183.png?size=256", "banner": "https://cdn.discordapp.com/banners/1247758032352579628/a66473b93a89e418d756c1fef463e19a.png?size=600", "accent": "", "bio": ""}
+    {"name": "Possibly Dex", "user": "01110101101", "avatar": "https://cdn.discordapp.com/avatars/1521011458433875988/4249aced7ae379b82912b06e2917e4a6.png?size=256", "banner": "https://cdn.discordapp.com/banners/1521011458433875988/d5604c76d06eaf0d58f8d946f19bf42f.png?size=600", "accent": "#000000", "bio": ""}
   ]}
 ];
 
@@ -760,6 +807,8 @@ const BASE=new Map();TEAM.forEach(g=>g.members.forEach(m=>BASE.set(String(m.user
 
 /* the line under each role heading — edit the text here */
 const DESC={'Owners':'Owners of /yvs.','Managers':'Managers of /yvs, keeping the server running smoothly.','Staff Managers':'Staff Managers of /yvs, leading and supporting the staff team.','Staff':'Staff of /yvs, here to help in chat and voice.','Iconic':'Iconic members of /yvs.','Hall of Fame':'Hall of Fame members of /yvs.','Recognised':'Recognised members of /yvs.','Known':'Known members of /yvs.'};
+/* people with their own custom role pill instead of the normal one: ID -> {tag, color} */
+const CUSTOM_ROLE={'1513621723902382120':{tag:'Push the Cause',color:'#ffd24a'}};
 var BL={},LAST=[],HOFG=[],HOFJ='',SIGS={};
 /* everyone's other roles: a manager who is also Iconic shows both, on the Staff tab and on the Hall of Fame tab */
 const pidOf=m=>String(m.id||(String(m.avatar||'').match(/avatars\/(\d+)\//)||[])[1]||'');
@@ -821,7 +870,7 @@ function renderTeam(groups,sel,hof,quiet){if(hof)HOFG=groups;else LAST=groups;
         ${av}${dot}</div>
         <div class="pc-bd">
           <div class="pc-nm"><b class="pc-dn">${esc(m.name)}</b>${priv?'':tagEl(m.user,m.guildTag,pid)}</div><div class="pc-id"><span class="pc-un">${m.user?'@'+esc(m.user):''}</span>${bl.length?`<div class="pc-bgs">${bl.map(badgeEl).join('')}</div>`:''}</div>
-          <div class="pc-rls"><span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span>${(ROLEX.get(pid)||[]).map(x=>`<span class="pc-rl${x.own?' own':''}" style="--c:${esc(x.color)}">${esc(x.tag)}</span>`).join('')}</div>
+          <div class="pc-rls">${CUSTOM_ROLE[pid]?`<span class="pc-rl crown" style="--c:${esc(CUSTOM_ROLE[pid].color)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/><rect x="5" y="20" width="14" height="2" rx="1" fill="currentColor"/></svg>${esc(CUSTOM_ROLE[pid].tag)}</span>`:`<span class="pc-rl">${esc(g.tag||g.role.replace(/s$/,''))}</span>`}${(ROLEX.get(pid)||[]).map(x=>`<span class="pc-rl${x.own?' own':''}" style="--c:${esc(x.color)}">${esc(x.tag)}</span>`).join('')}</div>
           ${bio}
         </div></article>`}).join('')}</div></div>`).join('');
   if(!quiet){const mine=JSON.stringify([...roleMap(groups)]),k=hof?'h':'s';
@@ -1021,6 +1070,50 @@ if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.jso
     });
   addEventListener('yvs-me',()=>{const o=isOwn();
     if(LAST.length)renderTeam(LAST,'#team',false,true);if(HOFG.length)renderTeam(HOFG,'#hofTeam',true,true)});
+})();
+
+/* =============== top owner: manage staff (add / move / remove, with a clean popup) =============== */
+(()=>{
+  const ROLES=[['Managers','Manager','#9bb4e6'],['Staff Managers','Staff Mgr','#a78bfa'],['Staff','Staff','#7dd3b0']];
+  const hdr=()=>({'Content-Type':'application/json',Authorization:'Bearer '+window.YVSAUTH.tok()});
+  const send=(id,group)=>fetch(STAFF_API+'/admin/staff',{method:'POST',headers:hdr(),body:JSON.stringify({id,group})}).then(async r=>({ok:r.ok,d:await r.json().catch(()=>({}))})).catch(()=>({ok:false,d:{error:'Could not reach the worker. Is it updated and deployed?'}}));
+  const ini=n=>(String(n||'?').match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase();
+  let ov=null,pick='Staff',flashId='';
+  const seg=(cur,attr)=>`<div class="mg-seg">${ROLES.map(([r,s,c])=>`<button type="button" ${attr}="${esc(r)}" style="--c:${c}" class="${r===cur?'on':''}">${esc(s)}</button>`).join('')}</div>`;
+  const row=(m,role,i)=>{const id=pidOf(m);return `<div class="mg-row${id===flashId?' new':''}" data-id="${esc(id)}" style="--i:${i}"><div class="mg-av"><span>${esc(ini(m.name))}</span>${m.avatar?`<img alt="" src="${esc(m.avatar)}" onerror="this.remove()">`:''}</div><div class="mg-who"><b>${esc(m.name||m.user||id)}</b><span>@${esc(m.user||id)}</span></div>${seg(role,'data-mv')}<button class="mg-rm" type="button" data-rm title="Remove from staff" aria-label="Remove from staff">\u00d7</button></div>`};
+  function draw(){if(!ov)return;ov.querySelector('.mg-list').innerHTML=ROLES.map(([r,s,c])=>{const g=(LAST||[]).find(x=>x.role===r),ms=g?g.members:[];
+    return `<div class="mg-sec" style="--c:${c}"><h4>${esc(r)} <em>${ms.length}</em></h4>${ms.length?ms.map((m,i)=>row(m,r,i)).join(''):'<p class="mg-none">Nobody here yet.</p>'}</div>`}).join('');flashId=''}
+  const reload=async()=>{try{const d=await(await fetch(STAFF_API,{cache:'no-store'})).json();if(d&&d.groups)renderTeam(d.groups)}catch(_){}draw()};
+  const msg=(t,ok)=>{const m=ov&&ov.querySelector('.mg-msg');if(m){m.className='mg-msg '+(ok?'ok':'bad');m.textContent=t}};
+  const close=()=>{if(!ov)return;const o=ov;ov=null;o.classList.add('out');setTimeout(()=>o.remove(),200);document.removeEventListener('keydown',esc_)};
+  const esc_=e=>{if(e.key==='Escape')close()};
+  function open(){if(ov)return;ov=document.createElement('div');ov.className='mg-ov';
+    ov.innerHTML=`<div class="mg-card" role="dialog" aria-label="Manage staff"><div class="mg-head"><div><h3>Manage staff</h3><p>Add people, change their role, or remove them. Only you can see this.</p></div><button class="mg-x" type="button" data-x aria-label="Close">\u00d7</button></div>
+      <div class="mg-add"><label for="mgId">Add someone</label><div class="mg-line"><input id="mgId" class="mg-in" inputmode="numeric" autocomplete="off" placeholder="Discord ID (right click them, Copy User ID)">${seg(pick,'data-pick')}<button class="mg-go" type="button" data-add>Add</button></div><div class="mg-msg" role="status"></div></div>
+      <div class="mg-list"></div></div>`;
+    document.body.appendChild(ov);draw();document.addEventListener('keydown',esc_);setTimeout(()=>{const i=ov&&ov.querySelector('#mgId');i&&i.focus()},350);
+    ov.addEventListener('click',async e=>{
+      if(e.target===ov||e.target.closest('[data-x]'))return close();
+      const pk=e.target.closest('[data-pick]');
+      if(pk){pick=pk.dataset.pick;ov.querySelectorAll('.mg-add [data-pick]').forEach(b=>b.classList.toggle('on',b===pk));return}
+      const ad=e.target.closest('[data-add]');
+      if(ad){const inp=ov.querySelector('#mgId'),id=inp.value.trim();if(!/^\d{15,22}$/.test(id))return msg('That is not a Discord ID. Right click the person in Discord, Copy User ID.',false);
+        ad.disabled=true;msg('Adding\u2026',true);const x=await send(id,pick);ad.disabled=false;
+        if(!x.ok)return msg((x.d&&x.d.error)||'Could not add them.',false);
+        inp.value='';flashId=id;msg('Added '+(x.d.name||'them')+' to '+pick+'.',true);await reload();return}
+      const rw=e.target.closest('.mg-row');if(!rw)return;const id=rw.dataset.id;
+      const mv=e.target.closest('[data-mv]');
+      if(mv){if(mv.classList.contains('on'))return;const x=await send(id,mv.dataset.mv);if(!x.ok)return msg((x.d&&x.d.error)||'Could not move them.',false);flashId=id;msg('Moved to '+mv.dataset.mv+'.',true);await reload();return}
+      if(e.target.closest('[data-rm]')){if(!confirm('Remove them from staff?'))return;rw.classList.add('gone');const x=await send(id,'');
+        if(!x.ok){rw.classList.remove('gone');return msg((x.d&&x.d.error)||'Could not remove them.',false)}
+        msg('Removed.',true);setTimeout(reload,280)}});
+    ov.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mgId')ov.querySelector('[data-add]').click()})}
+  const sync=()=>{let bar=document.querySelector('.mg-bar');
+    if(!isTop()){bar&&bar.remove();close();return}
+    if(bar)return;bar=document.createElement('div');bar.className='mg-bar';
+    bar.innerHTML='<button class="mg-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Manage staff</button>';
+    $('#team').before(bar);bar.firstChild.onclick=open};
+  addEventListener('yvs-me',sync);sync();
 })();
 
 /* =============== tabs =============== */
