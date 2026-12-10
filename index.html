@@ -806,10 +806,7 @@ body.bo-open #boost :is(.bo-box,.bo-perks li),body.ab-open #about :is(.rules li,
 }
 @media(max-width:860px){.bento-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.tab svg,.tab .emo{display:none}.tab{padding:7px 12px}.owner{font-size:10.5px}}
-@media(prefers-reduced-motion:reduce){
-  .navbar,.bento-card,.btn-primary,.btn-secondary,.sf-wrap>*,.bo-box,.bo-perks li,.rules li,.faq details,.sh-card{transition:none!important}
-  .sf-wrap>*,.bo-box,.bo-perks li,.rules li,.faq details,.sh-card{opacity:1!important;transform:none!important}
-}
+
 
 /* =====================================================================
    cards now share the staff / hall of fame card look
@@ -848,6 +845,111 @@ body.bo-open #boost .bo-perks li:hover,body.ab-open #about .rules li:hover,body.
   transition:transform .2s ease-out,border-color .25s,box-shadow .25s,background .25s;box-shadow:0 24px 54px -22px rgba(0,0,0,.85)}
 .faq details[open]{border-color:rgba(124,136,255,.4);background:rgba(12,16,25,.78)}
 .bo-box b{padding-bottom:.05em}
+/* hall of shame: compact cards in a grid */
+.sh-list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1000px}
+.sh-card{border-radius:14px}
+.sh-imgs button,.sh-imgs.n1 button{aspect-ratio:16/10;max-height:190px}
+.sh-imgs.n1 img{width:100%;height:100%;max-height:none;object-fit:cover}
+.sh-imgs.n2,.sh-imgs.n4{grid-template-columns:1fr 1fr}
+.sh-imgs.n3,.sh-imgs.n5,.sh-imgs.n6{grid-template-columns:1fr 1fr}
+.sh-imgs.n2 button,.sh-imgs.n3 button,.sh-imgs.n4 button,.sh-imgs.n5 button,.sh-imgs.n6 button{aspect-ratio:1/1;max-height:none}
+.sh-bd{padding:12px 14px 14px;gap:6px}
+.sh-bd h3{font-size:16px;line-height:1.25}
+.sh-bd p{font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sh-bd small{font-size:10.5px}
+
+/* ---------- footer: quiet, readable ---------- */
+.owner{height:44px;padding:0 32px;font:500 12.5px var(--font);letter-spacing:-.005em;color:var(--mute);border-top:1px solid rgba(255,255,255,.06)}
+.owner .oc{display:inline-flex;align-items:center;gap:10px}
+.owner .ol{color:var(--muted);font-weight:500}
+.owner b{font:500 11.5px var(--mono);letter-spacing:0;color:#dfe3ef;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.owner a{display:inline-flex;align-items:center;gap:5px;color:var(--mute);font-weight:500;transition:color .2s}
+.owner a svg{width:12px;height:12px;opacity:.7;transition:transform .2s,opacity .2s}
+.owner a:hover{color:#f5f6fa}.owner a:hover svg{opacity:1;transform:translate(1px,-1px)}
+@media(max-width:560px){.owner{padding:0 16px;font-size:11.5px}.owner .oc{gap:8px}.owner b{font-size:10.5px;padding:2px 7px}}
+
+/* ---------- perks: boosters / server boosts ---------- */
+.bo-nums{gap:14px}
+.bo-box{position:relative;flex:1 1 210px;max-width:290px;min-width:0;padding:22px 24px 20px;border-radius:16px;display:flex;flex-direction:column;gap:2px}
+.bo-box .bo-ic{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(124,136,255,.1);border:1px solid rgba(124,136,255,.22);color:#a9b2ff}
+.bo-box .bo-ic svg{width:17px;height:17px}
+.bo-box b{font-size:54px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 40%,#b4bbd0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:6px 0 8px}
+.bo-box span{font:500 13.5px var(--font);letter-spacing:-.005em;text-transform:none;color:var(--mute)}
+
+/* =====================================================================
+   section labels: small clean chips instead of "/ path-style" text
+   ===================================================================== */
+.sf-head::before{display:inline-flex;align-items:center;margin-bottom:20px;padding:6px 13px 6px 25px;border-radius:999px;
+  font:600 11px 'Inter',var(--font);letter-spacing:.14em;text-transform:uppercase;color:#c4cadb;
+  background:radial-gradient(circle at 13px 50%,var(--acc) 0 3px,transparent 3.6px) no-repeat,rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#staff .sf-head::before{content:"The team"}
+#hof .sf-head::before{content:"Recognition"}
+#shame .sf-head::before{content:"Community"}
+#boost .sf-head::before{content:"Supporters"}
+#about .sf-head::before{content:"Information"}
+.sf-head h2{letter-spacing:-.045em}
+.sf-head p{margin-top:16px;font-size:16px;line-height:1.55;color:#8f97aa;max-width:36em}
+
+/* =====================================================================
+   tab transitions (staff keeps its own slide-up, untouched)
+   hall of fame / shame / perks / about: soft directional wipe,
+   headline letters rise in, content cascades in with depth + focus pull
+   ===================================================================== */
+body{--sx:46px}
+body[data-dir="l"]{--sx:-46px}
+#hof,#boost,#shame,#about{
+  --ma:100deg;--mc:100%;--mo:0%;
+  opacity:0;transform:scale(.985);filter:none;clip-path:none;
+  -webkit-mask-image:linear-gradient(var(--ma),#000 42%,transparent 58%);mask-image:linear-gradient(var(--ma),#000 42%,transparent 58%);
+  -webkit-mask-size:320% 100%;mask-size:320% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:var(--mc) 0;mask-position:var(--mc) 0;
+  transition:opacity .38s ease,transform .45s cubic-bezier(.7,0,.3,1),-webkit-mask-position 0s .45s,mask-position 0s .45s,visibility 0s .45s}
+body[data-dir="r"] :is(#hof,#boost,#shame,#about){--ma:260deg;--mc:0%;--mo:100%}
+body.hf-open #hof,body.bo-open #boost,body.sh-open #shame,body.ab-open #about{
+  opacity:1;transform:none;filter:none;clip-path:none;visibility:visible;
+  -webkit-mask-position:var(--mo) 0;mask-position:var(--mo) 0;
+  transition:opacity .3s ease,transform 1s cubic-bezier(.16,1,.3,1),-webkit-mask-position 1.05s cubic-bezier(.65,0,.15,1),mask-position 1.05s cubic-bezier(.65,0,.15,1),visibility 0s 0s}
+
+/* home eases back and out of focus instead of just vanishing */
+body:is(.hf-open,.bo-open,.sh-open,.ab-open) .page{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.965);filter:blur(10px);
+  transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .45s ease,filter .5s ease,visibility 0s .7s}
+
+/* everything inside is visible by default; the entrance is pure animation, so leaving never jumps */
+:where(#hof,#boost,#shame,#about) :is(.sf-head,.sf-title,.sf-desc){opacity:1;transform:none;transition:none}
+:where(#hof,#boost,#shame,#about) .sf-wrap>:is(.ab-lead,.ab-sub,.ab-links,.bo-h,.sh-new){opacity:1;transform:none;transition:none}
+:where(#hof,#boost,#shame,#about) :is(.bo-box,.bo-perks li,.rules li,.faq details,.sh-card){opacity:1;transform:none;
+  transition:border-color .25s,background .25s,box-shadow .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+:where(#hof) .pc{opacity:1;transform:none;transition:border-color .3s,box-shadow .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+body.bo-open #boost :is(.bo-box,.bo-perks li),body.ab-open #about :is(.rules li,.faq details),body.sh-open #shame .sh-card{
+  transition:border-color .25s,background .25s,box-shadow .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+body.hf-open #hof .pc{transition:border-color .3s,box-shadow .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+
+/* headline split into letters (done in script) */
+.sf-head h2.split{background:none;-webkit-text-fill-color:initial}
+.sf-head h2 .w{display:inline-block;white-space:nowrap}
+.sf-head h2 .ch{display:inline-block;background:linear-gradient(180deg,#fff 30%,#a5adc2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.06em;will-change:transform}
+
+@keyframes tLab{from{opacity:0;clip-path:inset(0 100% 0 0 round 999px);transform:translateX(calc(var(--sx)*-.25))}to{opacity:1;clip-path:inset(0 0 0 0 round 999px);transform:none}}
+@keyframes tCh{from{opacity:0;transform:translateY(.62em) rotate(5deg) scale(.92);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes tUp{from{opacity:0;transform:translate3d(calc(var(--sx)*.5),26px,0);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes tCard{0%{opacity:0;transform:perspective(1000px) translate3d(var(--sx),44px,0) rotateX(16deg) scale(.94);filter:blur(12px)}
+  55%{filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+
+:is(body.hf-open #hof,body.bo-open #boost,body.sh-open #shame,body.ab-open #about) .sf-head::before{animation:tLab .75s cubic-bezier(.65,0,.15,1) .22s backwards}
+:is(body.hf-open #hof,body.bo-open #boost,body.sh-open #shame,body.ab-open #about) .sf-head h2 .ch{animation:tCh .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--ci,0)*26ms + .3s)}
+:is(body.hf-open #hof,body.bo-open #boost,body.sh-open #shame,body.ab-open #about) .sf-head p{animation:tUp .9s cubic-bezier(.16,1,.3,1) .55s backwards}
+:is(body.bo-open #boost,body.sh-open #shame,body.ab-open #about) .sf-wrap>:is(.ab-lead,.ab-sub,.ab-links,.bo-h,.sh-new){
+  animation:tUp .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--n,0)*65ms + .5s)}
+body.hf-open #hof :is(.sf-title,.sf-desc){animation:tUp .9s cubic-bezier(.16,1,.3,1) .55s backwards}
+body.bo-open #boost :is(.bo-box,.bo-perks li),body.ab-open #about :is(.rules li,.faq details),body.sh-open #shame .sh-card{
+  animation:tCard 1s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--n,0)*60ms + var(--m,0)*55ms + .5s)}
+body.hf-open #hof .pc{animation:tCard 1.05s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--d,0)*60ms + .6s)}
+
+/* perks numbers tick up when the tab opens */
+.bo-box b{font-variant-numeric:tabular-nums}
+
+
 </style>
 </head>
 <body class="locked">
@@ -1013,7 +1115,7 @@ body.bo-open #boost .bo-perks li:hover,body.ab-open #about .rules li:hover,body.
   </div>
 </section>
 
-<footer class="owner" role="contentinfo"><span class="oc"><i aria-hidden="true"></i><span>Web owned by <b>x7wjskdf0asf</b></span></span><a href="https://discord.gg/yvs" target="_blank" rel="noopener noreferrer">discord.gg/yvs</a></footer>
+<footer class="owner" role="contentinfo"><span class="oc"><span class="ol">Web owned by</span><b>x7wjskdf0asf</b></span><a href="https://discord.gg/yvs" target="_blank" rel="noopener noreferrer">discord.gg/yvs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></footer>
 
 <script>
 const $=s=>document.querySelector(s),reduce=false,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1629,8 +1731,19 @@ if(T)api('/me').then(async r=>{if(r.status===401){logout();return}ME=await r.jso
 (()=>{
   const tabs=[...document.querySelectorAll('.tab')],ind=$('#ind'),staff=$('#staff'),home=$('#home');
   function place(){const a=document.querySelector('.tab.on');if(!a)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)';const n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
+  const ORDER=tabs.map(t=>t.dataset.view);let cur='home';
+  document.querySelectorAll('#hof .sf-head h2,#boost .sf-head h2,#shame .sf-head h2,#about .sf-head h2').forEach(h=>{
+    if(h.children.length)return;let i=0;
+    h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+[...w].map(c=>'<span class="ch" style="--ci:'+(i++)+'">'+c+'</span>').join('')+'</span>').join(' ');
+    h.classList.add('split');h.setAttribute('aria-label',h.textContent)});
+  function countUp(){
+    document.querySelectorAll('#boost .bo-box b').forEach((b,k)=>{const end=parseInt(b.textContent.replace(/[^0-9]/g,''),10);if(!(end>0))return;
+      const t0=performance.now()+550+k*55,dur=1100;b.textContent='0';
+      const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-p,4);b.textContent=Math.round(end*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};
+      requestAnimationFrame(step)})}
   function show(v){
     const open=v!=='home',bo=$('#boost');
+    if(v!==cur){document.body.dataset.dir=ORDER.indexOf(v)>ORDER.indexOf(cur)?'r':'l';if(v==='boost')countUp();cur=v}
     document.body.classList.toggle('sf-open',v==='staff');
     document.body.classList.toggle('bo-open',v==='boost');
     const sh=$('#shame');document.body.classList.toggle('sh-open',v==='shame');sh.setAttribute('aria-hidden',v!=='shame');if(v==='shame'){sh.scrollTop=0;loadShame()}
